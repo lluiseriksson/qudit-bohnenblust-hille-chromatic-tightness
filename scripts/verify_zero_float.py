@@ -159,7 +159,7 @@ def projective_line_z_mod_k(K: int) -> List[Tuple[int, int]]:
 
 
 def verify_theorem1_basis_equivalence() -> Dict[str, object]:
-    """Verify Theorem 1: unitary change of basis on traceless subspace and exact sharpness."""
+    """Verify Theorem 2.1: unitary change of basis on traceless subspace and exact sharpness."""
     results: Dict[str, object] = {}
     for K in (2, 3, 4):
         gm = gell_mann_basis(K)
@@ -203,7 +203,7 @@ def verify_theorem1_basis_equivalence() -> Dict[str, object]:
 
 
 def verify_theorem2_gell_mann_chromatic() -> Dict[str, object]:
-    """Verify Theorem 2 & Prop 2.2: GM 1-factorization, PSD states, Cartan radius, Samuelson."""
+    """Verify Theorem 3.3 & Prop. 3.4: GM 1-factorization, PSD states, Cartan radius, Samuelson."""
     results: Dict[str, object] = {}
 
     for K in (2, 3, 4, 5, 6):
@@ -331,7 +331,7 @@ def verify_theorem2_gell_mann_chromatic() -> Dict[str, object]:
 
 
 def verify_theorem3_hw_mub_and_dedekind_psi() -> Dict[str, object]:
-    """Verify Theorem 3: prime-K MUB eigenprojectors & composite-K P^1(Z_K) covering."""
+    """Verify Theorem 4.2: prime-K MUB eigenprojectors & composite-K P^1(Z_K) covering."""
     results: Dict[str, object] = {}
 
     # Part A: Prime K = 2, 3, 5 subgroup disjointness and exact eigenprojectors (K=2, 3)
@@ -431,7 +431,7 @@ def verify_theorem3_hw_mub_and_dedekind_psi() -> Dict[str, object]:
 
 
 def verify_theorem4_complex_hadamard_walk() -> Dict[str, object]:
-    """Verify Theorem 4: Universal Complex-Hadamard Walk U_{K,d}, flattening, disjointness, dilation."""
+    """Verify Theorem 5.2: Universal Complex-Hadamard Walk U_{K,d}, flattening, disjointness, dilation."""
     results: Dict[str, object] = {}
 
     # Part A: Exact symbolic rank-1 Fourier flattening lemma for K = 2, 3, 4, 5, 6:
@@ -572,7 +572,7 @@ def verify_theorem4_complex_hadamard_walk() -> Dict[str, object]:
 
 
 def verify_theorem5_saturation_and_separation() -> Dict[str, object]:
-    """Verify Theorem 5: n=2 nuclear norm duality, n=d saturation, rational n=3 separation."""
+    """Verify Theorem 6.1: n=2 nuclear norm duality, n=d saturation, rational n=3 separation."""
     I2 = sp.eye(2)
     X2, Z2 = heisenberg_weyl_matrices(2)
     Y2 = I * X2 * Z2

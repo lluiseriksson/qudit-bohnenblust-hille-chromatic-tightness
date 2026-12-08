@@ -263,7 +263,7 @@ theorem samuelson_zero_sum (x : Int) (xs : List Int) (hzero : x + listSum xs = 0
   rw [hlhs, hrhs]
   omega
 
-/-- Universal algebraic dominance: Proposition 2.2's basis-independent Samuelson base
+/-- Universal algebraic dominance: Proposition 3.4's basis-independent Samuelson base
     `(K - 1) * sqrt(K + 1)` strictly beats SVZ24's `(3/2) * (K^2 - K)` for ALL `K >= 2`:
     `4 * (K - 1)^2 * (K + 1) < 9 * (K * (K - 1))^2`. -/
 theorem samuelson_strictly_beats_svz24 (K : Nat) (hK : 2 <= K) :
