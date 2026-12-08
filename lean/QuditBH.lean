@@ -3,17 +3,18 @@
 # Bohnenblust-Hille Inequalities for Qudit Systems
 
 Standalone Mathlib-free Lean 4.36.0 formalization (`Init` only, `-DwarningAsError=true`,
-zero `sorry`, zero `native_decide`, zero external dependencies; standard Lean core
-axioms only: 11 theorems axiom-free, 19 using `[propext, Quot.sound]`, and 4 using
-`[propext, Classical.choice, Quot.sound]` as audited by `AuditAxioms.lean`).
+zero `sorry`, zero `native_decide`, zero external dependencies; 36 formalized theorems,
+all 36 audited in `AuditAxioms.lean`: 11 axiom-free, 20 using `[propext, Quot.sound]`,
+and 5 using `[propext, Classical.choice, Quot.sound]`).
 
-Formalizes the universal algebraic, combinatorial, spectral, and number-theoretic
-pillars of Theorems 1-5 across all local dimensions `K >= 2` and degrees `d >= 1`.
+Formalizes the universal discrete algebraic, combinatorial, spectral, and
+number-theoretic cores of Theorems 2.1, 3.3, 4.2, 5.2, and 6.1 (and Proposition 3.4)
+across all local dimensions `K >= 2` and degrees `d >= 1`.
 -/
 
 namespace QuditBH
 
-/-! ## Section 1: Theorem 1 — Basis-Equivalence Exponent & Support Monotonicity -/
+/-! ## Section 1: Theorem 2.1 — Basis-Equivalence Exponent & Support Monotonicity -/
 
 /-- Exact integer exponent cancellation underlying the universal basis-equivalence
     constant `sqrt(K^2 - 1)`: at `p = 2d / (d + 1)`, `(d + 1) - d = 1`, so
@@ -34,7 +35,7 @@ theorem traceless_dim_pow_mono (K k d : Nat) (hK : 2 <= K) (hkd : k <= d) :
     omega
   exact Nat.pow_le_pow_right h1 hkd
 
-/-! ## Section 2: Theorem 2 — Universal Cyclic 1-Factorization of `K_K` for ALL `K >= 2` -/
+/-! ## Section 2: Theorem 3.3 — Universal Cyclic 1-Factorization of `K_K` for ALL `K >= 2` -/
 
 /-- Helper: cancellation of addition modulo an arbitrary modulus `K` for residues `< K`. -/
 theorem mod_add_cancel_left (K u v1 v2 : Nat)
@@ -152,7 +153,7 @@ theorem gmOffDiagColors_bounds (K : Nat) (hK : 2 <= K) :
   unfold gmOffDiagColors
   split <;> omega
 
-/-! ## Section 3: Theorem 2 — Cartan Monotonicity & Prop 2.2 Discrete Samuelson Inequality -/
+/-! ## Section 3: Theorem 3.3 & Prop. 3.4 — Cartan Monotonicity & Discrete Samuelson Inequality -/
 
 /-- Universal algebraic core of Cartan radius monotonicity:
     for every `j >= 2`, `(j - 1)^2 * j < (j - 1) * j * (j + 1)`, proving
@@ -288,7 +289,7 @@ theorem samuelson_strictly_beats_svz24 (K : Nat) (hK : 2 <= K) :
   rw [hlhs, hrhs]
   exact hmul
 
-/-! ## Section 4: Theorem 3 — Symplectic Subgroup Equivalence in `Z_K^2` for ALL `K >= 2` -/
+/-! ## Section 4: Theorem 4.2 — Symplectic Subgroup Equivalence in `Z_K^2` for ALL `K >= 2` -/
 
 /-- Universal symplectic subgroup criterion in `Z_K^2` (valid for ALL prime and composite `K >= 1`):
     given a primitive generator `(l, m)` with Bezout witness `a * l + b * m ≡ 1 (mod K)`,
@@ -368,7 +369,7 @@ theorem prime_mub_degree_dom (K k m : Nat) (hk : k < K) :
     exact Nat.mod_eq_of_lt hk
   omega
 
-/-! ## Section 5: Theorem 4 — Universal Complex-Hadamard Walk Exponents & Disjointness -/
+/-! ## Section 5: Theorem 5.2 — Universal Complex-Hadamard Walk Exponents & Disjointness -/
 
 /-- Optimal register-A qudit count `m(d)` for the Complex-Hadamard Walk `U_{K,d}` (`d >= 2`). -/
 def walkM (d : Nat) : Nat :=
@@ -453,7 +454,7 @@ theorem walk_dagger_disjoint (K : Nat) (hK : 3 <= K) :
   rw [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)]
   omega
 
-/-! ## Section 6: Theorem 5 — Exact `n=2` Bell Nuclear-Norm Identity & Rational `n=3` Witness -/
+/-! ## Section 6: Theorem 6.1 — Exact `n=2` Bell Nuclear-Norm Identity & Rational `n=3` Witness -/
 
 /-- Exact integer absolute value as `Int`. -/
 def iabs (x : Int) : Int := if x < 0 then -x else x

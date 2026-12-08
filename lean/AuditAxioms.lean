@@ -14,6 +14,8 @@ import QuditBH
 #print axioms QuditBH.gmOffDiagColors_bounds
 #print axioms QuditBH.cartan_strict_decrease
 #print axioms QuditBH.int_sq_nonneg
+#print axioms QuditBH.sumDiffSq_nonneg
+#print axioms QuditBH.sumDiffSq_eq
 #print axioms QuditBH.int_cauchy_schwarz
 #print axioms QuditBH.samuelson_zero_sum
 #print axioms QuditBH.samuelson_strictly_beats_svz24

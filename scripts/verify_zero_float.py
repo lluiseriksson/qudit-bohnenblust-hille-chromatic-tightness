@@ -235,6 +235,7 @@ def verify_theorem2_gell_mann_chromatic() -> Dict[str, object]:
         assert sorted(all_edges) == expected_edges
 
         # Exact PSD and trace-orthogonality of off-diagonal matching states rho_c(eps)
+        # (checked on matchings[0] with 3 sign patterns; all matchings are isomorphic by S_K symmetry)
         if K <= 5:
             scale_state = sqrt(Rational(2, K))
             for family in ("A", "B"):
@@ -489,11 +490,10 @@ def verify_theorem4_complex_hadamard_walk() -> Dict[str, object]:
                         assert mod_sq_poly == 1
     results["flattening_lemma_K2_to_K6"] = True
 
-    # Part B: Full 8x8 dense symbolic verification of U_{2,2} = H_A D^(1) on n=3 qubits
+    # Full 8x8 dense symbolic verification of U_{2,2} = H_A D^(1) on n=3 qubits
     # and full 16x16 Hermitian unitary involution dilation S_{2,2} on n=4 qubits
     I2 = sp.eye(2)
     X2, Z2 = heisenberg_weyl_matrices(2)
-    Y2 = -I * X2 * Z2  # Wait: check X2*Z2 = [[0, -1], [1, 0]], so i*X2*Z2 = [[0, -i], [i, 0]] = Y
     Y2 = I * X2 * Z2
     H2 = inv(sqrt(2)) * Matrix([[1, 1], [1, -1]])
     P0 = matrix_unit(2, 0, 0)
