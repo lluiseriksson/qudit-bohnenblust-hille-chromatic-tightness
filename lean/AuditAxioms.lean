@@ -1,0 +1,36 @@
+import QuditBH
+
+#print axioms QuditBH.basis_equiv_exponent_cancel
+#print axioms QuditBH.traceless_dim_ge_three
+#print axioms QuditBH.traceless_dim_pow_mono
+#print axioms QuditBH.mod_add_cancel_left
+#print axioms QuditBH.oddEdgeColor_lt
+#print axioms QuditBH.odd_matching_disjoint
+#print axioms QuditBH.mul_two_mod_odd_inj
+#print axioms QuditBH.evenEdgeColor_lt
+#print axioms QuditBH.even_matching_disjoint_inf
+#print axioms QuditBH.even_matching_disjoint_mixed
+#print axioms QuditBH.even_matching_disjoint_fin
+#print axioms QuditBH.gmOffDiagColors_bounds
+#print axioms QuditBH.cartan_strict_decrease
+#print axioms QuditBH.int_sq_nonneg
+#print axioms QuditBH.int_cauchy_schwarz
+#print axioms QuditBH.samuelson_zero_sum
+#print axioms QuditBH.samuelson_strictly_beats_svz24
+#print axioms QuditBH.symplectic_subgroup_iff
+#print axioms QuditBH.prime_mub_degree_dom
+#print axioms QuditBH.walk_degree_exact
+#print axioms QuditBH.walk_exponent_lower_bound
+#print axioms QuditBH.walk_exponent_strict_d3
+#print axioms QuditBH.walk_dagger_disjoint
+#print axioms QuditBH.bell_nuclear_norm_exact
+#print axioms QuditBH.rot50_orthogonal
+#print axioms QuditBH.rot50_det
+#print axioms QuditBH.rot50_order_three
+#print axioms QuditBH.rational_n3_separation_certificate
+#print axioms QuditBH.p1_cover_K4
+#print axioms QuditBH.p1_cover_K6
+#print axioms QuditBH.p1_cover_K8
+#print axioms QuditBH.p1_cover_K9
+#print axioms QuditBH.p1_cover_K10
+#print axioms QuditBH.p1_cover_K12

@@ -1,0 +1,857 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\GM}{\mathrm{GM}}
+\newcommand{\HW}{\mathrm{HW}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ReH}{\operatorname{Re}_H}
+\newcommand{\ImH}{\operatorname{Im}_H}
+
+\title{\textbf{Sharp Chromatic, Spectral, and Basis-Invariant Noncommutative Bohnenblust--Hille Inequalities for Qudit Systems}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve several structural gaps in the theory of noncommutative Bohnenblust--Hille (BH) inequalities on $n$-qudit matrix algebras $M_K(\C)^{\otimes n}$ ($K \ge 2$), simultaneously sharpening the best known upper bounds across all local dimensions and establishing matching joint $(K,d)$ lower bounds and refutations of the qudit quantum Fourier-Entropy--Influence (QFEI) conjecture.
+First, we prove an exact \emph{Universal Basis-Equivalence Principle} (Theorem~\ref{thm:basis-equiv}): for any two trace-orthonormal bases $\mathcal{B}_1,\mathcal{B}_2$ of $M_K(\C)$ containing $I_K$ and every degree-$d$ operator $A \in M_K(\C)^{\otimes n}$,
+\[
+  (K^2-1)^{-1/2}\,\|\hat{A}_{\mathcal{B}_1}\|_{\frac{2d}{d+1}}
+  \;\le\; \|\hat{A}_{\mathcal{B}_2}\|_{\frac{2d}{d+1}}
+  \;\le\; (K^2-1)^{1/2}\,\|\hat{A}_{\mathcal{B}_1}\|_{\frac{2d}{d+1}},
+\]
+with a sharp, $(d,n)$-independent constant $\sqrt{K^2-1}$ attained for every $K \ge 2$ and $d \ge 1$ by an explicit real orthogonal Householder basis rotation.
+Second, combining a cyclic $1$-factorization of the complete graph $K_K$ with non-uniform random chromatic weighting over disjoint $2\times 2$-block density matrices and an exact closed-form Cartan radius $\mu_0(K) = \sqrt{K}\sum_{m=1}^{K-1}(m(m+1))^{-1/2}$, we prove a \emph{linear-in-$K$ Gell--Mann BH inequality} (Theorem~\ref{thm:gell-mann}):
+\[
+  \BH_{M_K,\GM}^{\le d}
+  \;\le\; \Bigl(\mu_0(K)^p + m_K (K/2)^{p/2}\Bigr)^{\frac{d+1}{2}} \BH_{\le d}^{\{\pm 1\}}
+  \;\le\; \sqrt{m_K+1}\,\Bigl(K + O(\ln^2 K)\Bigr)^d \BH_{\le d}^{\{\pm 1\}},
+\]
+where $p = \frac{2d}{d+1}$ and $m_K \in \{2K-2,2K\}$, exponentially improving the quadratic-in-$K$ base $\frac{3}{2}(K^2-K)$ of Slote--Volberg--Zhang~\cite{SVZ24}. A zero-coloring Samuelson spectral bound (Proposition~\ref{prop:samuelson}) further yields $((K-1)\sqrt{K+1})^d \BH_{\le d}^{\{\pm 1\}}$ for every Hermitian trace-orthonormal basis, recovering the exact qubit base $3^{d/2}$ at $K=2$ in three lines.
+Combining Theorems~\ref{thm:basis-equiv} and~\ref{thm:gell-mann} resolves the composite-$K$ optimal-exponent gap of~\cite{SVZ24}: every trace-orthonormal basis of $M_K(\C)$---including composite-$K$ Heisenberg--Weyl---obeys the exact optimal exponent $p=\frac{2d}{d+1}$ with linear-in-$K$ base (Corollary~\ref{cor:composite-optimal}).
+Third, within the cyclic-group Heisenberg--Weyl framework, random coloring over the $K+1$ mutually unbiased bases (prime $K$) and over the projective line $\mathbb{P}^1(\Z_K)$ of cardinality $\psi(K)=K\prod_{p\mid K}(1+1/p)$ (composite $K$) achieves a square-root base reduction $(K+1)^d \to (K+1)^{\frac{d+1}{2}}$ and a fourth-power reduction $|\Sigma_K|^d \to \psi(K)^{\frac{d}{2}+\frac{1}{2(K-1)}}$ (Theorem~\ref{thm:hw-coloring}).
+Fourth, we construct an explicit universal family of \emph{Complex-Hadamard Walk} unitaries $\mathbf{U}_{K,d}$ for \emph{all} $K \ge 2$ and $d \ge 2$ achieving the exact Parseval limit on $N_K(d) = K^{m(k+2)} \ge K^{d^2/4+d}$ distinct Heisenberg--Weyl monomials (Theorem~\ref{thm:walk}), proving joint $(K,d)$-tightness $\log \BH_{M_K,\mathcal{B}}^{\le d} = \Theta(d\log K)$ for every basis $\mathcal{B}$ (including Hermitian observables via exact $Z^1/Z^{K-1}$ support disjointness for $K \ge 3$) and refuting the qudit QFEI conjecture for all $K \ge 2$, even on Hermitian unitary involutions $S_{K,d}^2=I$.
+Finally, we establish exact $n=d$ saturation $\BH_{M_K,\mathcal{B}}^{=d}(d) \le \sqrt{K^2-1}$ (equality at $K=2$), exact $2$-qubit nuclear-norm duality $\|H\|_\op = \|M\|_{S_1}$, and a purely rational order-$3$ $SO(3,\Q)$ rotated Heisenberg spin-triangle witnessing strict noncommutative separation $> 21/10 > \sqrt{3}$ at $n=3, d=2$ (Theorem~\ref{thm:low-degree}).
+All universal combinatorial, algebraic, spectral, and number-theoretic pillars are formally verified in standalone Lean~4.36.0 (34 theorems, zero \texttt{sorry}, zero \texttt{native\_decide}) and an AST-audited zero-float SymPy test suite.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Noncommutative Bohnenblust--Hille inequality, qudit systems, Gell--Mann basis, Heisenberg--Weyl basis, cyclic $1$-factorization, Dedekind $\psi$-function, complex Hadamard walks, quantum Fourier entropy--influence conjecture.
+
+\noindent\textbf{MSC 2020:} 47A30, 43A25, 81P45, 05C70, 06E30.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+The classical Bohnenblust--Hille (BH) inequality~\cite{BH31}, generalizing Littlewood's $4/3$-inequality~\cite{Lit30}, asserts that for every degree-$d$ polynomial $f(z) = \sum_{|\alpha|\le d} c_\alpha z^\alpha$ on the $n$-torus $\mathbb{T}^n$, the $\ell_{\frac{2d}{d+1}}$ norm of its coefficients is controlled by $\|f\|_\infty$ with a dimension-free constant $\BH_{\mathbb{T}}^{\le d}$ that grows subexponentially in $d$~\cite{DFOC11,BPSS14,Ble01}. Following the breakthrough of Defant, Masty{\l}o, and P\'erez~\cite{DMP19} establishing the Boolean-cube analogue
+\begin{equation}\label{eq:bool-bh}
+  \|\hat{f}\|_{\frac{2d}{d+1}} \;\le\; \BH_{\le d}^{\{\pm 1\}} \sup_{x \in \{-1,1\}^n} |f(x)|,
+  \qquad \BH_{\le d}^{\{\pm 1\}} \le e^{c\sqrt{d\log d}},
+\end{equation}
+Eskenazis and Ivanisvili~\cite{EI22} harnessed~\eqref{eq:bool-bh} to learn low-degree Boolean functions from $O(\log n)$ random queries.
+
+Motivated by quantum observable learning~\cite{HCP23,RWZ24} and quantum Boolean analysis~\cite{MO10}, Volberg and Zhang~\cite{VZ24} and Huang, Chen, and Preskill~\cite{HCP23} initiated the theory of \emph{noncommutative Bohnenblust--Hille inequalities} for operators $A \in M_2(\C)^{\otimes n}$ expanded in the Pauli basis, proving $\BH_{M_2,\mathrm{Pauli}}^{\le d} \le 3^d \BH_{\le d}^{\{\pm 1\}}$ (subsequently sharpened to $O(3^{d/2})$ in~\cite{BSVZ26}; see also~\cite{ADEGP25} for the completely bounded constant-$1$ variant).
+Slote, Volberg, and Zhang~\cite{SVZ24} extended the theory to arbitrary $K$-level \emph{qudit} systems $M_K(\C)^{\otimes n}$ ($K \ge 2$) in both the generalized Gell--Mann basis $\GM(K)$ and the Heisenberg--Weyl basis $\HW(K)$, establishing three foundational theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Gell--Mann BH}~\cite[Theorem~4]{SVZ24}: $\BH_{M_K,\GM}^{\le d} \le \bigl(\tfrac{3}{2}(K^2-K)\bigr)^d \BH_{\le d}^{\{\pm 1\}}$ with quadratic-in-$K$ exponential base $\Theta(K^2)$.
+  \item \emph{Prime-$K$ Heisenberg--Weyl BH}~\cite[Theorem~6]{SVZ24}: for prime $K \ge 2$ and algebraic HW degree $\sum_j(\ell_j+m_j)\le d$, $\|\hat{A}\|_{\frac{2d}{d+1}} \le (K+1)^d \BH_{\Omega_K}^{\le d}\|A\|_\op$, reducing to the cyclic-group BH inequality on $\Omega_K^n$~\cite{SVZ23a,KSVZ24,BKSV23}.
+  \item \emph{Composite-$K$ Heisenberg--Weyl BH}~\cite[Theorem~7]{SVZ24}: for non-prime $K \ge 4$, overlapping cyclic subgroups in $\Z_K^2$ forced a degree jump $d \mapsto (K-1)d$, degrading both the \emph{exponent} from the optimal $\frac{2d}{d+1}$ to $\frac{2(K-1)d}{(K-1)d+1}$ and the constant to $|\Sigma_K|^d \BH_{\Omega_K}^{\le (K-1)d}$ with $|\Sigma_K| = \Theta(K^2)$.
+\end{enumerate}
+On the lower-bound side, Slote~\cite{Slote26} recently resolved the qubit ($K=2$) growth question by constructing degree-$d$ Pauli involutions with $3^{d^2/4+\Theta(d)}$ flat terms at the Parseval limit (via ternary-tree Majorana / Clifford anticommuting families~\cite{JKMN20} and Golay complementary arrays~\cite{WMGX21}), proving $\BH_{M_2}^{\le d} \gtrsim 3^{d/8}$ and refuting the qubit Quantum Fourier-Entropy--Influence (QFEI) conjecture of Bu et al.~\cite{BGJ24}. However, ternary-tree Majorana constructions rely critically on Pauli anticommutation ($K=2$), leaving open:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item Whether the optimal exponent $p=\frac{2d}{d+1}$ holds for composite-$K$ Heisenberg--Weyl expansions (and arbitrary trace-orthonormal bases) without degree jump;
+  \item Whether the quadratic-in-$K$ base $\Theta(K^2)$ in Gell--Mann and composite-$K$ HW inequalities can be slashed to linear or sublinear in $K$;
+  \item What the true joint $(K,d)$ asymptotic scaling of $\BH_{M_K,\mathcal{B}}^{\le d}$ is for arbitrary $K \ge 2$ (including odd $K$, where Clifford anticommutation fails) and whether the qudit QFEI conjecture fails for all $K \ge 2$;
+  \item How sensitive the noncommutative BH constant is to the choice of operator basis $\mathcal{B}$.
+\end{enumerate}
+
+\subsection{Summary of Main Results}
+
+We settle all four questions completely and unconditionally for all $K \ge 2$, $d \ge 1$, and $n \ge 1$. Throughout, we endow $M_K(\C)^{\otimes n}$ with the normalized Hilbert--Schmidt inner product $\langle X, Y\rangle := K^{-n}\Tr(X^\dagger Y)$ and operator norm $\|A\|_\op := \sup_{\|\psi\|_2=1}\|A\psi\|_2$. A basis $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ of $M_K(\C)$ is \emph{trace-orthonormal} if $\langle E_a, E_b\rangle = \delta_{ab}$ (setting $E_0 := I_K$). For $A = \sum_{\alpha} \hat{A}_{\mathcal{B}}(\alpha) E_\alpha$ (summed over $\alpha \in \{0,\dots,K^2-1\}^n$), its \emph{Hamming degree} is $\deg(A) := \max\{|\alpha| : \hat{A}_{\mathcal{B}}(\alpha) \ne 0\}$, where $|\alpha| := |\{j \in [n] : \alpha_j \ne 0\}|$. As noted in~\cite[Remark~23]{SVZ24}, the subspace of operators of Hamming degree $\le d$ is independent of the choice of trace-orthonormal basis containing $I_K$. Let $\BH_{M_K,\mathcal{B}}^{\le d}$ denote the least constant $C$ such that $\|\hat{A}_{\mathcal{B}}\|_{\frac{2d}{d+1}} \le C\|A\|_\op$ for all $n \ge 1$ and all $A \in M_K(\C)^{\otimes n}$ with $\deg(A) \le d$, and let $\BH_{M_K,\mathcal{B}}^{\le d,\mathrm{Herm}}$ be the restriction to Hermitian $A$.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+  \item \textbf{Universal Basis-Equivalence Principle (Theorem~\ref{thm:basis-equiv}).} For any two trace-orthonormal bases $\mathcal{B}_1, \mathcal{B}_2$ of $M_K(\C)$ containing $I_K$ and every $A \in M_K(\C)^{\otimes n}$ of degree $\le d$,
+  \[
+    (K^2-1)^{-1/2}\,\|\hat{A}_{\mathcal{B}_1}\|_{\frac{2d}{d+1}}
+    \;\le\; \|\hat{A}_{\mathcal{B}_2}\|_{\frac{2d}{d+1}}
+    \;\le\; (K^2-1)^{1/2}\,\|\hat{A}_{\mathcal{B}_1}\|_{\frac{2d}{d+1}}.
+  \]
+  Crucially, the distortion factor $\sqrt{K^2-1}$ is \emph{independent of both $d$ and $n$}, and is \emph{exact} for every $K \ge 2$ and $d \ge 1$ via a real orthogonal Householder rotation of $E_1^{\otimes d}$.
+
+  \item \textbf{Linear-in-$K$ Gell--Mann BH, Samuelson Bound, and Resolution of the Composite-$K$ Exponent Gap (Theorem~\ref{thm:gell-mann}, Proposition~\ref{prop:samuelson}, Corollary~\ref{cor:composite-optimal}).}
+  Decomposing the off-diagonal Gell--Mann matrices into $m_K$ vertex-disjoint $2\times 2$-block matchings via a cyclic $1$-factorization of $K_K$ ($m_K = 2K-2$ for even $K$, $2K$ for odd $K$) plus one diagonal Cartan class $\mathcal{C}_0$ of exact radius $\mu_0(K) = \sqrt{K}\sum_{m=1}^{K-1}(m(m+1))^{-1/2} < \sqrt{K}(\ln K + 1)$, and applying optimal non-uniform random coloring, we prove for all $K \ge 2, d \ge 1$ ($p = \frac{2d}{d+1}$):
+  \begin{align*}
+    \BH_{M_K,\GM}^{\le d}
+    &\;\le\; \Bigl(\mu_0(K)^p + m_K(K/2)^{p/2}\Bigr)^{\frac{d+1}{2}}\BH_{\le d}^{\{\pm 1\}}\\
+    &\;\le\; \sqrt{m_K+1}\,\Bigl(\mu_0(K)^2 + \tfrac{1}{2}K m_K\Bigr)^{d/2}\BH_{\le d}^{\{\pm 1\}},
+  \end{align*}
+  whose exponential base is $K + O(\ln^2 K)$ versus $\frac{3}{2}(K^2-K)$ in~\cite[Theorem~4]{SVZ24} (a $24.05\times$ base reduction already at $K=20$, yielding an exponential $\Omega(K^{2t})$ sample-complexity improvement in qudit observable learning~\cite[Theorem~25]{SVZ24}). Without coloring, Samuelson's spectral inequality gives the basis-independent bound $\BH_{M_K,\mathcal{B}}^{\le d} \le ((K-1)\sqrt{K+1})^d \BH_{\le d}^{\{\pm 1\}}$ for every Hermitian trace-orthonormal basis, recovering $3^{d/2}\BH_{\le d}^{\{\pm 1\}}$ at $K=2$ in three lines. Combining Theorems~\ref{thm:basis-equiv} and~\ref{thm:gell-mann} upgrades composite-$K$ Heisenberg--Weyl BH from the degraded exponent $\frac{2(K-1)d}{(K-1)d+1}$ of~\cite[Theorem~7]{SVZ24} to the \emph{exact optimal exponent} $p = \frac{2d}{d+1}$ with linear-in-$K$ base for every $K \ge 2$ and every basis $\mathcal{B}$.
+
+  \item \textbf{Square-Root Prime MUB \& Dedekind-$\psi$ Composite HW Coloring (Theorem~\ref{thm:hw-coloring}).}
+  Within the cyclic-group reduction of~\cite{SVZ24}, replacing averaged local states with random pure-eigenstate colorings cuts the prime-$K$ constant from $(K+1)^d\BH_{\Omega_K}^{\le d}$ to $(K+1)^{\frac{d+1}{2}}\BH_{\Omega_K}^{\le d}$, and for composite $K \ge 4$, quotienting primitive generators by $\Z_K^\times$ to the projective line $\mathbb{P}^1(\Z_K)$ of cardinality $\psi(K) = K\prod_{p\mid K}(1+1/p)$ slashes $|\Sigma_K|^d = \Theta(K^{2d})$ down to $\psi(K)^{\frac{d}{2}+\frac{1}{2(K-1)}} = O((K\log\log K)^{d/2})$ (a $63.76\times$ base reduction at $K=30$).
+
+  \item \textbf{Universal Complex-Hadamard Walk Unitaries, Joint $(K,d)$-Tightness, and Qudit QFEI Refutation (Theorem~\ref{thm:walk}, Corollary~\ref{cor:fei}).}
+  For \emph{every} $K \ge 2$ (odd and even, prime and composite) and \emph{every} $d \ge 2$, we construct an explicit unitary $\mathbf{U}_{K,d} = H_A D^{(1)} H_A D^{(2)}\cdots H_A D^{(k)}$ of Hamming degree $\le d$ on $m + k K^m$ qudits ($m = \lfloor(d+2)/2\rfloor$ for $d \ge 3$, $m=1$ for $d=2$; $k=d-m$) whose Heisenberg--Weyl expansion is \emph{completely flat at the Parseval limit} on $N_K(d) = K^{m(k+2)} \ge K^{d^2/4+d}$ distinct monomials, all of exact modulus $N_K(d)^{-1/2}$. This gives
+  \[
+    K^{\frac{d}{8}+\frac{1}{2}} \;\le\; \BH_{M_K,\HW}^{\le d},
+    \qquad
+    \log \BH_{M_K,\mathcal{B}}^{\le d} \;=\; \Theta(d\log K)
+  \]
+  jointly in $(K,d)$ for \emph{every} trace-orthonormal basis $\mathcal{B}$ of $M_K(\C)$. For every $K \ge 3$, the HW supports of $\mathbf{U}_{K,d}$ and $\mathbf{U}_{K,d}^\dagger$ are $100\%$ disjoint ($Z^1 \ne Z^{K-1}$), giving the ancilla-free Hermitian bound $\BH_{M_K,\HW}^{\le d,\mathrm{Herm}} > \frac{1}{\sqrt{2}}K^{\frac{d}{8}+\frac{1}{2}}$. Moreover, both $\mathbf{U}_{K,d}$ and its $1$-ancilla Hermitian unitary involution dilation $S_{K,d}$ ($S_{K,d}^\dagger = S_{K,d}$, $S_{K,d}^2=I$) satisfy $H(\hat{S}_{K,d})/\Inf(S_{K,d}) = \Omega(d\log K) \to \infty$, refuting the qudit QFEI conjecture for all $K \ge 2$.
+
+  \item \textbf{Exact $n=d$ Saturation and Rational $n=3$ Noncommutative Separation (Theorem~\ref{thm:low-degree}).}
+  Every homogeneous degree-$d$ operator on $n=d$ qudits satisfies $\|\hat{A}_{\mathcal{B}}\|_{\frac{2d}{d+1}} \le \sqrt{K^2-1}\|A\|_\op$, saturated identically at $K=2$ by $E^{\otimes d}$ ($E = \frac{X+Y+Z}{\sqrt{3}}$). At $n=d=2$, Bell diagonalization yields exact nuclear-norm duality $\|H\|_\op = \|M\|_{S_1}$ for $H = \sum_{a,b=1}^3 M_{ab}\sigma_a\otimes\sigma_b$, whereas at $n=3, d=2$, conjugating the Heisenberg XXX spin-triangle by an explicit rational order-$3$ rotation $R \in SO(3,\Q)$ (axis $v=(7,5,1)$, denominator $50$) produces a purely rational homogeneous degree-$2$ observable with exact spectrum $\{-3,+3\}$ and BH ratio $2.17195\ldots > \frac{21}{10} > \sqrt{3}$.
+\end{enumerate}
+
+%======================================================================
+\section{Universal Basis-Equivalence Principle}\label{sec:basis-equiv}
+%======================================================================
+
+\begin{theorem}[Universal Basis-Equivalence Principle]\label{thm:basis-equiv}
+Let $K \ge 2$, $n \ge 1$, $d \ge 1$, and $p = \frac{2d}{d+1}$. Let $\mathcal{B}_1 = \{I_K, E_1, \dots, E_{K^2-1}\}$ and $\mathcal{B}_2 = \{I_K, F_1, \dots, F_{K^2-1}\}$ be any two trace-orthonormal bases of $M_K(\C)$ containing the identity $I_K$. Then for every operator $A \in M_K(\C)^{\otimes n}$ of Hamming degree at most $d$,
+\begin{equation}\label{eq:basis-equiv}
+  (K^2 - 1)^{-1/2}\,\|\hat{A}_{\mathcal{B}_1}\|_{p}
+  \;\le\; \|\hat{A}_{\mathcal{B}_2}\|_{p}
+  \;\le\; (K^2 - 1)^{1/2}\,\|\hat{A}_{\mathcal{B}_1}\|_{p}.
+\end{equation}
+Consequently, $\BH_{M_K,\mathcal{B}_2}^{\le d} \le \sqrt{K^2-1}\,\BH_{M_K,\mathcal{B}_1}^{\le d}$ (and identically for Hermitian observables). Furthermore, the constant $\sqrt{K^2-1}$ is \emph{exact} for every $K \ge 2$ and every $d \ge 1$, even when restricted to Hermitian operators and Hermitian trace-orthonormal bases.
+\end{theorem}
+
+\begin{proof}
+Since both $\{E_1,\dots,E_{K^2-1}\}$ and $\{F_1,\dots,F_{K^2-1}\}$ are trace-orthonormal bases of the $(K^2-1)$-dimensional traceless subspace $M_K^0(\C) := \{X \in M_K(\C) : \Tr(X) = 0\}$, the change-of-basis matrix $T = (T_{ba})_{1 \le a,b \le K^2-1}$ defined by $E_a = \sum_{b=1}^{K^2-1} T_{ba} F_b$ is unitary: $T \in U(K^2-1)$.
+
+Partition the indices $\alpha \in \{0,\dots,K^2-1\}^n$ with $|\alpha| \le d$ by their support $S = \supp(\alpha) := \{j \in [n] : \alpha_j \ne 0\}$. For each fixed support $S \subseteq [n]$ of size $k = |S| \le d$, let $v_S, w_S \in \C^{(K^2-1)^k}$ be the vectors of Fourier coefficients of $A$ supported on $S$ in bases $\mathcal{B}_1$ and $\mathcal{B}_2$, respectively. Because the change of basis preserves $I_K$ and maps $M_K^0(\C)$ onto itself, the transformation is block-diagonal across supports $S$:
+\[
+  w_S \;=\; T^{\otimes k} v_S, \qquad \|w_S\|_2 \;=\; \|v_S\|_2,
+\]
+where the norm equality uses unitarity of $T^{\otimes k}$. Since $p = \frac{2d}{d+1} \in [1, 2]$, H\"older's inequality on $\C^{(K^2-1)^k}$ together with monotonicity $\|v_S\|_2 \le \|v_S\|_p$ gives
+\begin{equation}\label{eq:block-holder}
+  \|w_S\|_p
+  \;\le\; \bigl((K^2-1)^k\bigr)^{\frac{1}{p} - \frac{1}{2}} \|w_S\|_2
+  \;=\; (K^2-1)^{\frac{k}{2d}} \|v_S\|_2
+  \;\le\; (K^2-1)^{\frac{1}{2}} \|v_S\|_p,
+\end{equation}
+because $\frac{1}{p} - \frac{1}{2} = \frac{d+1}{2d} - \frac{1}{2} = \frac{1}{2d}$ and $0 \le k \le d$ (with $K^2-1 \ge 3 > 1$). Raising~\eqref{eq:block-holder} to the $p$-th power and summing over all $S \subseteq [n]$ with $|S| \le d$ yields
+\[
+  \|\hat{A}_{\mathcal{B}_2}\|_p^p
+  \;=\; \sum_{|S| \le d} \|w_S\|_p^p
+  \;\le\; (K^2-1)^{p/2} \sum_{|S| \le d} \|v_S\|_p^p
+  \;=\; (K^2-1)^{p/2} \|\hat{A}_{\mathcal{B}_1}\|_p^p.
+\]
+Taking $p$-th roots establishes the right inequality in~\eqref{eq:basis-equiv}, and swapping $\mathcal{B}_1 \leftrightarrow \mathcal{B}_2$ establishes the left inequality.
+
+For sharpness, let $m := K^2 - 1 \ge 3$, fix any Hermitian trace-orthonormal basis $\mathcal{B}_1 = \{I_K, E_1, \dots, E_m\}$ (e.g., $\GM(K)$), and let $Q = I_m - \frac{2}{\|v\|_2^2} v v^T \in O(m)$ be the real orthogonal Householder reflection with $v := e_1 - m^{-1/2}\mathbf{1}_m \ne 0$, which satisfies $Q e_1 = m^{-1/2}\mathbf{1}_m$. Setting $F_b := \sum_{a=1}^m Q_{ba} E_a$ yields a Hermitian trace-orthonormal basis $\mathcal{B}_2$ of $M_K(\C)$. For $n = d$ and the Hermitian degree-$d$ operator $A := E_1^{\otimes d}$, we have $\|\hat{A}_{\mathcal{B}_1}\|_p = 1$, while $\hat{A}_{\mathcal{B}_2}$ has $m^d$ nonzero entries each equal to $m^{-d/2}$, so
+\[
+  \|\hat{A}_{\mathcal{B}_2}\|_p
+  \;=\; \Bigl(m^d \cdot m^{-dp/2}\Bigr)^{1/p}
+  \;=\; m^{d(\frac{1}{p} - \frac{1}{2})}
+  \;=\; m^{1/2}
+  \;=\; \sqrt{K^2-1}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[{General $q \in [1,2]$ version}]
+The same proof shows that for any exponent $q \in [1, 2]$ and any operator $A$ of Hamming degree $\le d$, $\|\hat{A}_{\mathcal{B}_2}\|_q \le (K^2-1)^{d(\frac{1}{q}-\frac{1}{2})}\|\hat{A}_{\mathcal{B}_1}\|_q$. The Bohnenblust--Hille exponent $p = \frac{2d}{d+1}$ is the unique critical exponent where the $d$-dependence in $d(\frac{1}{p}-\frac{1}{2}) = \frac{1}{2}$ cancels identically.
+\end{remark}
+
+%======================================================================
+\section{Linear-in-\texorpdfstring{$K$}{K} Gell--Mann BH, Samuelson Bound, and Composite-\texorpdfstring{$K$}{K} Optimal Exponent}\label{sec:gell-mann}
+%======================================================================
+
+Following~\cite[Definition~3]{SVZ24}, let $E_{jk} = |j\rangle\langle k|$ ($0 \le j,k \le K-1$) be the matrix units of $M_K(\C)$. The trace-orthonormal \emph{generalized Gell--Mann basis} $\GM(K)$ consists of $I_K$ together with:
+\begin{align*}
+  A_{jk} &:= \sqrt{\tfrac{K}{2}}\,(E_{jk} + E_{kj}), &
+  B_{jk} &:= \sqrt{\tfrac{K}{2}}\,(-i E_{jk} + i E_{kj}), & (0 \le j < k \le K-1),\\
+  C_m &:= \sqrt{\tfrac{K}{m(m+1)}}\Bigl(\sum_{j=0}^{m-1} E_{jj} - m E_{mm}\Bigr), && (1 \le m \le K-1).
+\end{align*}
+Each element of $\GM(K)$ is Hermitian, and $\langle G, G' \rangle = \frac{1}{K}\Tr(G G') = \delta_{G, G'}$. At $K = 2$, $\GM(2) = \{I_2, X, Y, Z\}$ recovers the Pauli basis.
+
+\subsection{Cyclic \texorpdfstring{$1$}{1}-Factorization and Exact Cartan Radius}
+
+We partition the $K^2 - 1$ traceless elements of $\GM(K)$ into one diagonal Cartan class $\mathcal{C}_0 := \{C_1, \dots, C_{K-1}\}$ and $m_K$ off-diagonal matching classes $\mathcal{C}_1, \dots, \mathcal{C}_{m_K}$, where
+\begin{equation}\label{eq:mK-def}
+  m_K \;:=\; \begin{cases} 2(K-1) & \text{if } K \text{ is even,}\\ 2K & \text{if } K \text{ is odd.} \end{cases}
+\end{equation}
+
+\begin{lemma}[Cyclic $1$-Factorization of $K_K$]\label{lem:1-factor}
+For every $K \ge 2$, the edge set $E(K_K) = \{\{j,k\} : 0 \le j < k \le K-1\}$ partitions into $M_K := m_K/2$ pairwise vertex-disjoint matchings $M_1, \dots, M_{M_K}$ (each of size $K/2$ if $K$ is even, and $(K-1)/2$ if $K$ is odd).
+\end{lemma}
+
+\begin{proof}
+If $K$ is odd, color each edge $\{u, v\}$ ($0 \le u < v \le K-1$) by $c_{\mathrm{odd}}(u,v) := (u + v) \bmod K \in \{0, \dots, K-1\}$. If two edges $\{u, v_1\}$ and $\{u, v_2\}$ sharing a vertex $u$ have the same color, then $u + v_1 \equiv u + v_2 \pmod K$ with $0 \le v_1, v_2 < K$, forcing $v_1 = v_2$. Thus each of the $K$ color classes is a vertex-disjoint matching.
+
+If $K = 2r$ is even, put $n := K - 1 = 2r - 1$ (odd) and designate $K-1$ as the vertex at infinity. Color each edge $\{u, v\}$ ($0 \le u < v < K$) by
+\[
+  c_{\mathrm{even}}(u, v) := \begin{cases}
+    (2u) \bmod n & \text{if } v = K - 1,\\
+    (u + v) \bmod n & \text{if } v < K - 1.
+  \end{cases}
+\]
+Because $n$ is odd, multiplication by $2$ is injective on $\Z_n$, so two infinity edges $\{u_1, K-1\}, \{u_2, K-1\}$ of equal color satisfy $u_1 = u_2$. An infinity edge $\{u, K-1\}$ and a finite edge $\{u, v\}$ ($v < n, v \ne u$) cannot share a color since $2u \equiv u + v \pmod n \implies u = v$. Two finite edges $\{u, v_1\}, \{u, v_2\}$ of equal color satisfy $v_1 = v_2$. Thus the $K-1$ color classes partition $E(K_K)$ into $K-1$ perfect matchings.
+\end{proof}
+
+Splitting each matching $M_s$ into symmetric and antisymmetric classes $\mathcal{C}_{s,A} := \{A_{jk} : \{j,k\} \in M_s\}$ and $\mathcal{C}_{s,B} := \{B_{jk} : \{j,k\} \in M_s\}$ produces $m_K = 2M_K$ off-diagonal color classes $\mathcal{C}_1, \dots, \mathcal{C}_{m_K}$.
+
+\begin{lemma}[Disjoint-Block Density Matrices and Exact Cartan Radius]\label{lem:states}
+Fix $K \ge 2$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+  \item For every off-diagonal class $\mathcal{C}_c$ ($1 \le c \le m_K$) and every sign vector $\epsilon \in \{-1, 1\}^{\mathcal{C}_c}$, the matrix
+  \[
+    \rho_c(\epsilon) \;:=\; \frac{1}{K}\Biggl(I_K + \sqrt{\frac{2}{K}} \sum_{G \in \mathcal{C}_c} \epsilon_G G\Biggr)
+  \]
+  is a valid quantum density matrix ($\rho_c(\epsilon) \succeq 0$, $\Tr(\rho_c(\epsilon)) = 1$) satisfying
+  \[
+    \Tr\bigl(G'\rho_c(\epsilon)\bigr) \;=\; \begin{cases}
+      1 & \text{if } G' = I_K,\\
+      \sqrt{2/K}\,\epsilon_{G'} & \text{if } G' \in \mathcal{C}_c,\\
+      0 & \text{if } G' \in \GM(K) \setminus (\{I_K\} \cup \mathcal{C}_c).
+    \end{cases}
+  \]
+  \item Define the Cartan radius $\mu_0(K) := \max_{\epsilon \in \{-1,1\}^{K-1}} \bigl\|\sum_{m=1}^{K-1} \epsilon_m C_m\bigr\|_\op$. Then
+  \begin{equation}\label{eq:mu0-exact}
+    \mu_0(K) \;=\; \sqrt{K} \sum_{m=1}^{K-1} \frac{1}{\sqrt{m(m+1)}}
+    \;\le\; \sqrt{K}\Bigl(\tfrac{1}{\sqrt{2}} + \ln(K-1)\Bigr)
+    \;<\; \sqrt{K}(\ln K + 1),
+  \end{equation}
+  where the middle bound holds for all $K \ge 2$ (with equality at $K=2$, using $\ln 1 = 0$). Furthermore, for every $\epsilon \in \{-1,1\}^{K-1}$, the diagonal matrix
+  \[
+    \rho_0(\epsilon) \;:=\; \frac{1}{K}\Biggl(I_K + \frac{1}{\mu_0(K)} \sum_{m=1}^{K-1} \epsilon_m C_m\Biggr)
+  \]
+  is a valid density matrix satisfying $\Tr(I_K \rho_0(\epsilon)) = 1$, $\Tr(C_m \rho_0(\epsilon)) = \mu_0(K)^{-1}\epsilon_m$ for $1 \le m \le K-1$, and $\Tr(G'\rho_0(\epsilon)) = 0$ for all off-diagonal $G' \in \GM(K)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(a)} Because $\mathcal{C}_c$ corresponds to a vertex-disjoint matching $M_s$ of $K_K$, the matrices in $\mathcal{C}_c$ act on pairwise disjoint $2\times 2$ coordinate blocks. On each matched pair $\{j, k\} \in M_s$, the $2\times 2$ block of $I_K + \sqrt{2/K}\,\epsilon_{jk} A_{jk}$ is $\bigl(\begin{smallmatrix} 1 & \epsilon_{jk} \\ \epsilon_{jk} & 1 \end{smallmatrix}\bigr)$, and for $B_{jk}$ it is $\bigl(\begin{smallmatrix} 1 & -i\epsilon_{jk} \\ i\epsilon_{jk} & 1 \end{smallmatrix}\bigr)$; both are Hermitian with eigenvalues $\{2, 0\} \subset [0,\infty)$. On any uncovered vertex (when $K$ is odd), the $1\times 1$ block is $1 > 0$. Hence $\rho_c(\epsilon) \succeq 0$. Since every $G \in \mathcal{C}_c$ is traceless, $\Tr(\rho_c(\epsilon)) = 1$, and the trace identities follow immediately from trace-orthonormality $\frac{1}{K}\Tr(G' G) = \delta_{G', G}$.
+
+\textbf{(b)} Since every $C_m$ is diagonal, $\max_\epsilon \|\sum_{m=1}^{K-1}\epsilon_m C_m\|_\op = \max_{0 \le j \le K-1} s_j$, where $s_j := \sum_{m=1}^{K-1} |(C_m)_{jj}|$. Explicitly,
+\[
+  s_0 = \sqrt{K}\sum_{m=1}^{K-1}\frac{1}{\sqrt{m(m+1)}},
+  \qquad
+  s_j = \sqrt{K}\Biggl(\sqrt{\frac{j}{j+1}} + \sum_{m=j+1}^{K-1}\frac{1}{\sqrt{m(m+1)}}\Biggr)
+  \quad (1 \le j \le K-1).
+\]
+Notice $s_1 = \sqrt{K}\bigl(\frac{1}{\sqrt{2}} + \sum_{m=2}^{K-1}\frac{1}{\sqrt{m(m+1)}}\bigr) = s_0$. For every $j \ge 2$,
+\[
+  \frac{s_{j-1} - s_j}{\sqrt{K}}
+  \;=\; \sqrt{\frac{j-1}{j}} - \Biggl(\sqrt{\frac{j}{j+1}} - \frac{1}{\sqrt{j(j+1)}}\Biggr)
+  \;=\; \sqrt{\frac{j-1}{j}} - \frac{j-1}{\sqrt{j(j+1)}} \;>\; 0,
+\]
+because $\frac{(j-1)^2}{j(j+1)} < \frac{(j-1)(j+1)}{j(j+1)} = \frac{j-1}{j}$ for all $j \ge 2$. Therefore $s_0 = s_1 > s_2 > \dots > s_{K-1}$ strictly, proving $\mu_0(K) = s_0$. For $m \ge 2$, $\frac{1}{\sqrt{m(m+1)}} < \frac{1}{m} < \int_{m-1}^m \frac{dx}{x}$, giving $\sum_{m=1}^{K-1}\frac{1}{\sqrt{m(m+1)}} \le \frac{1}{\sqrt{2}} + \ln(K-1) < \ln K + 1$. Finally, $\bigl\|\mu_0(K)^{-1}\sum_m \epsilon_m C_m\bigr\|_\op \le 1$ guarantees $\rho_0(\epsilon) \succeq 0$, while trace-orthonormality yields the trace identities.
+\end{proof}
+
+\subsection{Linear-in-\texorpdfstring{$K$}{K} Gell--Mann BH and Optimal Non-Uniform Coloring}
+
+\begin{theorem}[Linear-in-$K$ Qudit Gell--Mann Bohnenblust--Hille Inequality]\label{thm:gell-mann}
+For all $K \ge 2$, $d \ge 1$, $n \ge 1$, and every operator $A \in M_K(\C)^{\otimes n}$ of Hamming degree at most $d$ with $p = \frac{2d}{d+1}$,
+\begin{align}
+  \|\hat{A}_{\GM}\|_{p}
+  &\;\le\; \Bigl(\mu_0(K)^p + m_K (K/2)^{p/2}\Bigr)^{\frac{d+1}{2}} \BH_{\le d}^{\{\pm 1\}}\,\|A\|_\op \label{eq:gm-exact}\\
+  &\;\le\; \sqrt{m_K + 1}\,\Bigl(\mu_0(K)^2 + \tfrac{1}{2} K m_K\Bigr)^{d/2} \BH_{\le d}^{\{\pm 1\}}\,\|A\|_\op, \label{eq:gm-clean}
+\end{align}
+where $m_K \in \{2K-2, 2K\}$ is defined in~\eqref{eq:mK-def} and $\mu_0(K) = \sqrt{K}\sum_{m=1}^{K-1}(m(m+1))^{-1/2}$. In particular, the asymptotic exponential base is
+\[
+  B_{\GM}(K) \;:=\; \sqrt{\mu_0(K)^2 + \tfrac{1}{2} K m_K} \;=\; K + O(\ln^2 K),
+\]
+and for Hermitian $A$ the real-valued Boolean constant $\BH_{\le d}^{\{\pm 1\},\R}$ suffices.
+\end{theorem}
+
+\begin{proof}
+Set the color-class radii $r_0 := \mu_0(K)$ and $r_c := \sqrt{K/2}$ for $c \in \{1, \dots, m_K\}$, and form the vector $r = (r_0, r_1, \dots, r_{m_K}) \in \R^{m_K+1}$. Define the partition sum and optimal non-uniform color distribution
+\[
+  R_{K,p} \;:=\; \sum_{c=0}^{m_K} r_c^p \;=\; \mu_0(K)^p + m_K (K/2)^{p/2},
+  \qquad
+  p_c \;:=\; \frac{r_c^p}{R_{K,p}} \quad (0 \le c \le m_K).
+\]
+Clearly $p_c > 0$, $\sum_{c=0}^{m_K} p_c = 1$, and every color class satisfies the equalization identity $p_c r_c^{-p} = R_{K,p}^{-1}$. Moreover, since $K \ge 2$, we have $\mu_0(K) \ge 1$, $m_K \ge 2$, and $K/2 \ge 1$, whence $R_{K,p} \ge 3 > 1$.
+
+For any fixed coloring $c = (c_1, \dots, c_n) \in \{0, 1, \dots, m_K\}^n$ and sign assignment $\epsilon = (\epsilon^{(1)}, \dots, \epsilon^{(n)})$ with $\epsilon^{(i)} \in \{-1, 1\}^{\mathcal{C}_{c_i}}$, form the product density matrix $\rho(c, \epsilon) := \bigotimes_{i=1}^n \rho_{c_i}(\epsilon^{(i)})$ from Lemma~\ref{lem:states}. By Schatten $S_\infty$--$S_1$ duality,
+\[
+  |f_c(\epsilon)| \;:=\; \bigl|\Tr\bigl(A\,\rho(c, \epsilon)\bigr)\bigr| \;\le\; \|A\|_\op \|\rho(c, \epsilon)\|_{S_1} \;=\; \|A\|_\op.
+\]
+Call a multi-index $\alpha \in \{0, \dots, K^2-1\}^n$ \emph{compatible} with $c$ (written $\alpha \sim c$) if $G_{\alpha_i} \in \mathcal{C}_{c_i}$ for every $i \in \supp(\alpha)$. By Lemma~\ref{lem:states},
+\[
+  f_c(\epsilon) \;=\; \sum_{\substack{|\alpha| \le d \\ \alpha \sim c}} \hat{A}_{\GM}(\alpha) \prod_{i \in \supp(\alpha)} r_{c_i}^{-1} \epsilon^{(i)}_{\alpha_i}.
+\]
+Distinct compatible $\alpha \sim c$ correspond to distinct square-free monomials in the Boolean variables $\epsilon$ (since each qudit $i$ contributes either $1$ if $\alpha_i = 0$ or the single coordinate $\epsilon^{(i)}_{\alpha_i}$ if $\alpha_i \ne 0$). Hence $f_c$ is a multilinear polynomial of degree $\le d$ on $\{-1,1\}^{\sum_i |\mathcal{C}_{c_i}|}$ bounded in modulus by $\|A\|_\op$. Applying the Boolean Bohnenblust--Hille inequality~\eqref{eq:bool-bh} yields
+\[
+  \sum_{\substack{|\alpha| \le d \\ \alpha \sim c}} |\hat{A}_{\GM}(\alpha)|^p \prod_{i \in \supp(\alpha)} r_{c_i}^{-p}
+  \;\le\; \bigl(\BH_{\le d}^{\{\pm 1\}}\bigr)^p \|A\|_\op^p.
+\]
+Now draw $c_1, \dots, c_n$ independently from the distribution $(p_0, \dots, p_{m_K})$ and take the expectation. For each $\alpha$ with $|\alpha| = k \le d$, letting $c(\alpha_i)$ be the unique color class containing $G_{\alpha_i}$, independence and the equalization identity give
+\[
+  \mathbb{E}_c\Biggl[\mathbf{1}_{\alpha \sim c} \prod_{i \in \supp(\alpha)} r_{c_i}^{-p}\Biggr]
+  \;=\; \prod_{i \in \supp(\alpha)} \bigl(p_{c(\alpha_i)} r_{c(\alpha_i)}^{-p}\bigr)
+  \;=\; R_{K,p}^{-k}
+  \;\ge\; R_{K,p}^{-d},
+\]
+since $R_{K,p} > 1$ and $k \le d$. Therefore
+\[
+  R_{K,p}^{-d} \sum_{|\alpha| \le d} |\hat{A}_{\GM}(\alpha)|^p
+  \;\le\; \bigl(\BH_{\le d}^{\{\pm 1\}}\bigr)^p \|A\|_\op^p.
+\]
+Multiplying by $R_{K,p}^d$ and taking $p$-th roots, using $d/p = \frac{d+1}{2}$, proves~\eqref{eq:gm-exact}. Finally, observe that $R_{K,p}^{d/p} = \|r\|_p^d$. By H\"older's inequality on $\R^{m_K+1}$ with $\frac{1}{p} - \frac{1}{2} = \frac{1}{2d}$,
+\[
+  \|r\|_p^d \;\le\; \bigl((m_K+1)^{\frac{1}{2d}} \|r\|_2\bigr)^d
+  \;=\; \sqrt{m_K+1}\,\Bigl(\mu_0(K)^2 + \tfrac{1}{2} K m_K\Bigr)^{d/2},
+\]
+yielding~\eqref{eq:gm-clean}. Since $\frac{1}{2} K m_K \in \{K^2-K, K^2\}$ and $\mu_0(K)^2 < K(\ln K + 1)^2$, we obtain $B_{\GM}(K) = \sqrt{K^2 + O(K\ln^2 K)} = K + O(\ln^2 K)$.
+\end{proof}
+
+\subsection{Zero-Coloring Samuelson Spectral Bound and Composite-\texorpdfstring{$K$}{K} Resolution}
+
+Even without any chromatic decomposition, a three-line spectral bound applies uniformly to \emph{every} Hermitian trace-orthonormal basis of $M_K(\C)$, and is already sharp in its base at $K=2$.
+
+\begin{proposition}[Basis-Independent Samuelson Bound]\label{prop:samuelson}
+For every $K \ge 2$, every Hermitian trace-orthonormal basis $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ of $M_K(\C)$, and all $d, n \ge 1$,
+\[
+  \BH_{M_K,\mathcal{B}}^{\le d} \;\le\; \bigl((K-1)\sqrt{K+1}\bigr)^d\,\BH_{\le d}^{\{\pm 1\}}.
+\]
+In particular, at $K = 2$ this yields $\BH_{M_2,\mathrm{Pauli}}^{\le d} \le 3^{d/2}\,\BH_{\le d}^{\{\pm 1\}}$ directly (with no prefactor), and for all $K \ge 2$ it strictly improves $\bigl(\tfrac{3}{2}(K^2-K)\bigr)^d$ of~\cite[Theorem~4]{SVZ24}.
+\end{proposition}
+
+\begin{proof}
+For any $\epsilon \in \{-1, 1\}^{K^2-1}$, consider the traceless Hermitian matrix $H(\epsilon) := \sum_{a=1}^{K^2-1} \epsilon_a E_a$ with real eigenvalues $\lambda_1, \dots, \lambda_K$. Then $\sum_{j=1}^K \lambda_j = \Tr(H(\epsilon)) = 0$ and $\sum_{j=1}^K \lambda_j^2 = \Tr(H(\epsilon)^2) = K(K^2-1)$. For any fixed $j \in [K]$, Cauchy--Schwarz gives $\lambda_j^2 = \bigl(\sum_{i\ne j} \lambda_i\bigr)^2 \le (K-1)\sum_{i\ne j}\lambda_i^2 = (K-1)(K(K^2-1)-\lambda_j^2)$, whence $K\lambda_j^2 \le (K-1)K(K^2-1)$, i.e., $\|H(\epsilon)\|_\op \le (K-1)\sqrt{K+1}$. Thus $\rho(\epsilon) := \frac{1}{K}\bigl(I_K + \frac{1}{(K-1)\sqrt{K+1}} H(\epsilon)\bigr)$ is a valid density matrix for every $\epsilon \in \{-1,1\}^{K^2-1}$ with $\Tr(E_a \rho(\epsilon)) = \frac{\epsilon_a}{(K-1)\sqrt{K+1}}$. Applying~\eqref{eq:bool-bh} to $f(\epsilon^{(1)},\dots,\epsilon^{(n)}) = \Tr(A \bigotimes_{i=1}^n \rho(\epsilon^{(i)}))$ yields the result.
+\end{proof}
+
+\begin{corollary}[Resolution of the Composite-$K$ Optimal-Exponent Gap]\label{cor:composite-optimal}
+For \emph{every} integer $K \ge 2$ (prime or composite), \emph{every} trace-orthonormal basis $\mathcal{B}$ of $M_K(\C)$ containing $I_K$---in particular the composite-$K$ Heisenberg--Weyl basis $\HW(K)$---and every $A \in M_K(\C)^{\otimes n}$ of Hamming degree $|\alpha| \le d$ (strictly generalizing the algebraic HW degree $\sum_j(\ell_j+m_j) \le d$ of~\cite[Theorem~7]{SVZ24}), the noncommutative Bohnenblust--Hille inequality holds with the \emph{exact optimal exponent} $p = \frac{2d}{d+1}$ and a linear-in-$K$ base:
+\[
+  \|\hat{A}_{\mathcal{B}}\|_{\frac{2d}{d+1}}
+  \;\le\; \sqrt{(K^2-1)(m_K+1)}\,\Bigl(\mu_0(K)^2 + \tfrac{1}{2} K m_K\Bigr)^{d/2} \BH_{\le d}^{\{\pm 1\}}\,\|A\|_\op.
+\]
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorem~\ref{thm:basis-equiv} (applied to $\mathcal{B}_1 = \GM(K)$ and $\mathcal{B}_2 = \mathcal{B}$) combined with Theorem~\ref{thm:gell-mann}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5.5pt}
+\caption{Comparison of exponential bases per degree $d$ in the qudit Gell--Mann BH inequality: Theorem~\ref{thm:gell-mann} ($B_{\GM}(K)=\sqrt{\mu_0(K)^2+\frac{1}{2}Km_K}$), Proposition~\ref{prop:samuelson} ($(K-1)\sqrt{K+1}$), and Slote--Volberg--Zhang~\cite[Theorem~4]{SVZ24} ($\frac{3}{2}(K^2-K)$).}
+\label{tab:gm-comparison}
+\begin{tabular}{rrrrrrr}
+\toprule
+$K$ & $m_K$ & $\mu_0(K)$ & $B_{\GM}(K)$ (Thm.~\ref{thm:gell-mann}) & Samuelson (Prop.~\ref{prop:samuelson}) & SVZ24~\cite{SVZ24} & Gain \\
+\midrule
+2  & 2  & 1.0000  & 1.7321  & 1.7321  & 3.0   & $1.73\times$ \\
+3  & 6  & 1.9319  & 3.5682  & 4.0000  & 9.0   & $2.52\times$ \\
+4  & 6  & 2.8081  & 4.4593  & 6.7082  & 18.0  & $4.04\times$ \\
+5  & 10 & 3.6395  & 6.1843  & 9.7980  & 30.0  & $4.85\times$ \\
+6  & 10 & 4.4341  & 7.0471  & 13.2288 & 45.0  & $6.39\times$ \\
+8  & 14 & 5.9345  & 9.5508  & 21.0000 & 84.0  & $8.80\times$ \\
+10 & 18 & 7.3409  & 11.9954 & 29.8496 & 135.0 & $11.25\times$ \\
+12 & 22 & 8.6734  & 14.3954 & 39.6611 & 198.0 & $13.75\times$ \\
+20 & 38 & 13.4822 & 23.7017 & 87.0689 & 570.0 & $24.05\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Sample Complexity for Qudit Observable Learning]
+In the low-degree qudit observable learning algorithm of~\cite[Theorem~25]{SVZ24}, the sample complexity scales as
+\[
+  O\Bigl(\log(n/\delta)\,e^{C\log^2(1/\varepsilon)} \bigl(B(K)\|A_{\le t}\|_\op\bigr)^{2t}\Bigr),
+\]
+where $B(K)$ is controlled by the Gell--Mann BH base. Substituting Theorem~\ref{thm:gell-mann} in place of~\cite[Theorem~4]{SVZ24} reduces the $K$-dependence in the sample complexity exponentially from $\Theta(K^{4t})$ down to $O((K + \ln^2 K)^{2t})$ (up to a $(d,n)$-independent polynomial prefactor in $K$).
+\end{remark}
+
+%======================================================================
+\section{Random Coloring for Prime and Composite Cyclic HW Inequalities}\label{sec:hw-coloring}
+%======================================================================
+
+Let $\omega = e^{2\pi i/K}$ and let $X|a\rangle = |a+1\bmod K\rangle$, $Z|a\rangle = \omega^a|a\rangle$ generate the trace-orthonormal Heisenberg--Weyl basis $\HW(K) = \{W_{\ell,m} := X^\ell Z^m : (\ell,m) \in \Z_K^2\}$. Following~\cite[Definition~5]{SVZ24}, write $A = \sum_{\vec{\ell},\vec{m}\in\Z_K^n} \hat{A}_{\HW}(\vec{\ell},\vec{m}) \bigotimes_{j=1}^n W_{\ell_j,m_j}$, and denote by $\Omega_K = \{1,\omega,\dots,\omega^{K-1}\}$ the multiplicative cyclic group of order $K$, with cyclic BH constant $\BH_{\Omega_K}^{\le D}$~\cite{SVZ23a,KSVZ24,BKSV23}.
+
+To minimize the number of cyclic subgroups covering $\Z_K^2$ for composite $K$, consider the projective line over the ring $\Z_K$:
+\[
+  \mathbb{P}^1(\Z_K) \;:=\; \bigl\{(\ell, m) \in \Z_K^2 : \gcd(\ell, m, K) = 1\bigr\} \big/ \Z_K^\times,
+\]
+whose elements are in canonical bijection with the distinct cyclic subgroups of order $K$ in $\Z_K^2$. Its cardinality is given by the \emph{Dedekind $\psi$-function}
+\[
+  \psi(K) \;=\; |\mathbb{P}^1(\Z_K)| \;=\; K \prod_{p \mid K}\Bigl(1 + \frac{1}{p}\Bigr) \;=\; O(K\log\log K).
+\]
+Notice that $|\{(\ell,m)\in\Z_K^2:\gcd(\ell,m,K)=1\}| = \varphi(K)\psi(K)$, where $\varphi$ is Euler's totient function. Let $\mathcal{P}_K \subset \Z_K^2$ be any fixed set of $\psi(K)$ representatives of $\mathbb{P}^1(\Z_K)$ (for prime $K$, $\mathcal{P}_K = \{(1,0),\dots,(1,K-1),(0,1)\}$ has size $\psi(K) = K+1$).
+
+\begin{lemma}[Projective-Line Covering and Symplectic Characterization]\label{lem:symplectic}
+For every integer $K \ge 2$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $\Z_K^2 = \bigcup_{(\ell,m)\in\mathcal{P}_K} \langle(\ell,m)\rangle$, where each cyclic subgroup $\langle(\ell,m)\rangle$ has order $K$.
+  \item For every primitive generator $(\ell,m) \in \mathcal{P}_K$ and every $(\ell',m') \in \Z_K^2$,
+  \[
+    (\ell', m') \in \langle(\ell, m)\rangle \quad\Longleftrightarrow\quad \ell m' - \ell' m \equiv 0 \pmod K.
+  \]
+  \item For every $(\ell,m) \in \mathcal{P}_K$, the spectrum of $W_{\ell,m}$ is $\eta(\ell,m)\Omega_K$ with $\eta(\ell,m) \in \{1, \omega^{1/2}\}$, and for every unit eigenvector $|e^{\ell,m}_z\rangle$ of $W_{\ell,m}$ with eigenvalue $z \in \eta(\ell,m)\Omega_K$,
+  \[
+    \Tr\bigl(W_{\ell',m'} |e^{\ell,m}_z\rangle\langle e^{\ell,m}_z|\bigr)
+    \;=\; \begin{cases}
+      \omega^{-\frac{1}{2}k(k-1)\ell m}\,z^k & \text{if } (\ell',m') \equiv k(\ell,m)\;(\mathrm{mod}\;K),\; 0 \le k < K,\\
+      0 & \text{if } (\ell',m') \notin \langle(\ell,m)\rangle.
+    \end{cases}
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(a)} Given $(\ell',m') \in \Z_K^2$, put $g := \gcd(\ell',m',K)$ (with $g=K$ at $(0,0)$). Then $(\ell'/g, m'/g)$ is primitive modulo $K/g$, and by the Chinese Remainder Theorem lifts to a primitive pair $(\ell, m) \in \Z_K^2$ with $\gcd(\ell,m,K)=1$ satisfying $g(\ell,m) \equiv (\ell',m') \pmod K$; scaling by a unit in $\Z_K^\times$ lands in $\mathcal{P}_K$.
+
+\textbf{(b)} Since $\gcd(\ell,m,K)=1$, B\'ezout's identity yields integers $a, b$ with $a\ell + bm \equiv 1 \pmod K$. If $(\ell',m') \equiv k(\ell,m) \pmod K$, clearly $\ell m' - \ell' m \equiv k(\ell m - \ell m) = 0 \pmod K$. Conversely, if $\ell m' - \ell' m \equiv 0 \pmod K$, set $k := a\ell' + bm'$. The exact ring identities
+\begin{align*}
+  k\ell - \ell' &= (a\ell + bm - 1)\ell' + b(\ell m' - \ell' m),\\
+  km - m' &= (a\ell + bm - 1)m' - a(\ell m' - \ell' m)
+\end{align*}
+show that $\ell' \equiv k\ell \pmod K$ and $m' \equiv km \pmod K$, so $(\ell',m') \in \langle(\ell,m)\rangle$.
+
+\textbf{(c)} Putting $d = \gcd(K,\ell)$ and $K = d K_1$, we have $\gcd(d, m) = \gcd(\ell, m, K) = 1$, so~\cite[Proposition~26]{SVZ24} applies verbatim to every $(\ell,m) \in \mathcal{P}_K$ and shows $\mathrm{spec}(W_{\ell,m}) = \eta(\ell,m)\Omega_K$. The Weyl commutation relation $W_{\ell',m'} W_{\ell,m} = \omega^{\ell m' - \ell' m} W_{\ell,m} W_{\ell',m'}$ combined with part~(b) implies that whenever $(\ell',m') \notin \langle(\ell,m)\rangle$, $\omega^{\ell m' - \ell' m} \ne 1$, whence $\langle e^{\ell,m}_z | W_{\ell',m'} | e^{\ell,m}_z\rangle = 0$ by~\cite[Lemma~12]{SVZ24}. When $(\ell',m') \equiv k(\ell,m) \pmod K$, $k \in \{0,\dots,K-1\}$ is unique (as $|\langle(\ell,m)\rangle|=K$), and $W_{k\ell,km} = \omega^{-\frac{1}{2}k(k-1)\ell m} W_{\ell,m}^k$ gives the claimed trace.
+\end{proof}
+
+\begin{theorem}[Random-Coloring HW BH for Prime and Composite $K$]\label{thm:hw-coloring}
+Let $d \ge 1$ and $n \ge 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+  \item \emph{(Prime $K$, square-root base reduction).} Let $K \ge 2$ be prime and let $A \in M_K(\C)^{\otimes n}$ have algebraic HW degree $\sum_{j=1}^n (\ell_j + m_j) \le d$ (more generally, subgroup-exponent sum $\sum_j k_j \le d$). Then
+  \[
+    \|\hat{A}_{\HW}\|_{\frac{2d}{d+1}} \;\le\; (K+1)^{\frac{d+1}{2}} \BH_{\Omega_K}^{\le d}\,\|A\|_\op,
+  \]
+  cutting the base of~\cite[Theorem~6]{SVZ24} from $K+1$ to $\sqrt{K+1}$.
+  \item \emph{(Composite $K$, Dedekind-$\psi$ fourth-power reduction).} Let $K \ge 4$ be composite and let $A \in M_K(\C)^{\otimes n}$ have Hamming degree $|\alpha| \le d$ (in particular, algebraic HW degree $\le d$). Putting $q := \frac{2(K-1)d}{(K-1)d+1}$,
+  \[
+    \|\hat{A}_{\HW}\|_{q} \;\le\; \psi(K)^{\frac{d}{2} + \frac{1}{2(K-1)}} \BH_{\Omega_K}^{\le (K-1)d}\,\|A\|_\op,
+  \]
+  slashing the constant $|\Sigma_K|^d = \Theta(K^{2d})$ of~\cite[Theorem~7]{SVZ24} to $O\bigl((K\log\log K)^{d/2}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In both parts, for a fixed coloring $c = (c_1, \dots, c_n) \in \mathcal{P}_K^n$ and $\vec{z} = (z_1, \dots, z_n) \in \Omega_K^n$, define the \emph{pure} product state
+\[
+  \rho(c, \vec{z}) \;:=\; \bigotimes_{j=1}^n \bigl|e^{c_j}_{\eta(c_j) z_j}\bigr\rangle\bigl\langle e^{c_j}_{\eta(c_j) z_j}\bigr|,
+\]
+and set $f_c(\vec{z}) := \Tr(A\,\rho(c,\vec{z}))$, so $\|f_c\|_\infty \le \|A\|_\op$. Call a multi-index $\alpha = (\vec{\ell},\vec{m})$ compatible with $c$ ($\alpha \sim c$) if $(\ell_j, m_j) \in \langle c_j \rangle$ for all $j \in [n]$. By Lemma~\ref{lem:symplectic}(c), for each compatible $\alpha \sim c$ there is a \emph{unique} exponent vector $(k_1,\dots,k_n) \in \{0,\dots,K-1\}^n$ with $(\ell_j,m_j) \equiv k_j c_j \pmod K$, and
+\[
+  f_c(\vec{z}) \;=\; \sum_{\alpha \sim c} \hat{A}_{\HW}(\alpha)\,\zeta(c,\alpha)\,z_1^{k_1}\cdots z_n^{k_n}
+\]
+for unit-modulus phases $|\zeta(c,\alpha)| = 1$. Because $k_j$ determines $(\ell_j, m_j) \equiv k_j c_j \pmod K$ uniquely for fixed $c$, distinct compatible $\alpha \sim c$ map to \emph{distinct} monomials on $\Omega_K^n$ (zero collisions!).
+
+\textbf{(a)} When $K$ is prime, $|\mathcal{P}_K| = K+1$, the cyclic subgroups intersect trivially, and for every generator $(1, m)$ or $(0,1)$ and $1 \le k \le K-1$ we have $k = (k\cdot 1)\bmod K \le (k\ell)\bmod K + (km)\bmod K$, so $\deg(f_c) = \max \sum_j k_j \le d$. Applying cyclic BH~\cite{SVZ23a,KSVZ24} with $p = \frac{2d}{d+1}$ gives $\sum_{\alpha \sim c} |\hat{A}_{\HW}(\alpha)|^p \le (\BH_{\Omega_K}^{\le d})^p \|A\|_\op^p$. Averaging over $c \sim \mathrm{Unif}(\mathcal{P}_K^n)$, each $\alpha$ of support size $\kappa(\alpha) \le \sum_j k_j \le d$ survives with probability $(K+1)^{-\kappa(\alpha)} \ge (K+1)^{-d}$. Taking $p$-th roots ($d/p = \frac{d+1}{2}$) proves~(a).
+
+\textbf{(b)} For composite $K \ge 4$, every compatible term has support size $\kappa(\alpha) \le d$ and each active site has $1 \le k_j \le K-1$, so $\deg(f_c) \le (K-1)d$. Applying cyclic BH at degree $D = (K-1)d$ and exponent $q = \frac{2D}{D+1}$ yields $\sum_{\alpha \sim c} |\hat{A}_{\HW}(\alpha)|^q \le (\BH_{\Omega_K}^{\le D})^q \|A\|_\op^q$. Averaging over $c \sim \mathrm{Unif}(\mathcal{P}_K^n)$, let $\nu(\ell_j, m_j) \ge 1$ be the number of subgroups in $\mathcal{P}_K$ containing $(\ell_j, m_j)$ (positive by Lemma~\ref{lem:symplectic}(a)). Then
+\[
+  \mathbb{P}_c[\alpha \sim c] \;=\; \prod_{j \in \supp(\alpha)} \frac{\nu(\ell_j, m_j)}{\psi(K)} \;\ge\; \psi(K)^{-\kappa(\alpha)} \;\ge\; \psi(K)^{-d}.
+\]
+Multiplying by $\psi(K)^d$ and taking $q$-th roots, using $d/q = d\cdot\frac{(K-1)d+1}{2(K-1)d} = \frac{d}{2} + \frac{1}{2(K-1)}$, completes the proof.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Composite-$K$ Heisenberg--Weyl cyclic-group bases: Dedekind $\psi(K) = |\mathbb{P}^1(\Z_K)|$, our random-coloring base $\sqrt{\psi(K)}$ (Theorem~\ref{thm:hw-coloring}(b)), primitive count $\varphi(K)\psi(K)$, integer-coprime count $|\Sigma_K| = |\{(\ell,m)\in\Z_K^2 : \gcd(\ell,m)=1\}|$~\cite[Theorem~7]{SVZ24}, and base gain per degree $d$.}
+\label{tab:hw-composite}
+\begin{tabular}{rrrrrr}
+\toprule
+$K$ & $\psi(K)$ & $\sqrt{\psi(K)}$ (Thm.~\ref{thm:hw-coloring}) & $\varphi(K)\psi(K)$ & $|\Sigma_K|$~\cite{SVZ24} & Gain ($|\Sigma_K|/\sqrt{\psi(K)}$) \\
+\midrule
+4  & 6  & 2.4495 & 12  & 9   & $3.67\times$ \\
+6  & 12 & 3.4641 & 24  & 21  & $6.06\times$ \\
+8  & 12 & 3.4641 & 48  & 37  & $10.68\times$ \\
+9  & 12 & 3.4641 & 72  & 45  & $12.99\times$ \\
+10 & 18 & 4.2426 & 72  & 57  & $13.44\times$ \\
+12 & 24 & 4.8990 & 96  & 85  & $17.35\times$ \\
+15 & 24 & 4.8990 & 192 & 129 & $26.33\times$ \\
+18 & 36 & 6.0000 & 216 & 193 & $32.17\times$ \\
+24 & 48 & 6.9282 & 384 & 345 & $49.80\times$ \\
+30 & 72 & 8.4853 & 576 & 541 & $63.76\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Universal Complex-Hadamard Walk Unitaries, Joint \texorpdfstring{$(K,d)$}{(K,d)}-Tightness, and Qudit QFEI Refutation}\label{sec:walk}
+%======================================================================
+
+To match our linear-in-$K$ upper bounds from below across \emph{all} $K \ge 2$---including odd $K$, where Clifford anticommuting trees do not exist---we introduce a basis-native, purely Fourier-analytic construction that works uniformly for every $K \ge 2$ and every $d \ge 2$.
+
+\subsection{The Complex-Hadamard Walk Construction \texorpdfstring{$\mathbf{U}_{K,d}$}{U\_\{K,d\}}}
+
+Fix any integer $K \ge 2$ and any degree $d \ge 2$. Define the register split
+\begin{equation}\label{eq:mk-split}
+  m \;=\; m(d) \;:=\; \begin{cases} 1 & \text{if } d = 2,\\ \lfloor (d+2)/2 \rfloor & \text{if } d \ge 3, \end{cases}
+  \qquad
+  k \;=\; k(d) \;:=\; d - m(d),
+\end{equation}
+so $m \ge 1$, $k \ge 1$, and $m + k = d$ for all $d \ge 2$. Let $L := K^m$. We work on a system of $n = m + kL$ qudits partitioned into:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Register $A$:} $m$ qudits with Hilbert space $(\C^K)^{\otimes m} \cong \C^L$ and computational basis $\{|x\rangle : x \in \Z_K^m\}$.
+  \item \textbf{Register $B$:} $kL$ auxiliary qudits indexed by $(t, x) \in \{1, \dots, k\} \times \Z_K^m$.
+\end{itemize}
+Let $F_K \in U(K)$ be the single-qudit discrete Fourier transform $(F_K)_{a,b} = K^{-1/2}\omega^{ab}$, and set $H_A := F_K^{\otimes m} \otimes I_B$ (so $\langle a | F_K^{\otimes m} | b \rangle = L^{-1/2}\omega^{a \cdot b}$ for $a, b \in \Z_K^m$). For each layer $t \in \{1, \dots, k\}$, define the controlled-clock unitary
+\[
+  D^{(t)} \;:=\; \sum_{x \in \Z_K^m} |x\rangle\langle x|_A \otimes Z_{t, x},
+\]
+where $Z_{t,x}$ acts as the clock matrix $Z$ on auxiliary qudit $(t, x)$ and as $I_K$ on all other qudits of Register $B$. Now define the \emph{Complex-Hadamard Walk} operator on $n = m + kL$ qudits:
+\begin{equation}\label{eq:walk-def}
+  \mathbf{U}_{K,d} \;:=\; H_A D^{(1)} H_A D^{(2)} \cdots H_A D^{(k)}.
+\end{equation}
+
+\begin{lemma}[Exact Rank-$1$ Fourier Flattening]\label{lem:flattening}
+For every $K \ge 2$, $m \ge 1$, and all $a, b, p, q \in \Z_K^m$, the Heisenberg--Weyl Fourier coefficient of the rank-$1$ matrix $M_{a,b} := F_K^{\otimes m} |a\rangle\langle b|$ on $(\C^K)^{\otimes m}$ is
+\[
+  \widehat{M_{a,b}}(p, q)
+  \;=\; \frac{1}{L}\Tr\bigl((X^p Z^q)^\dagger F_K^{\otimes m} |a\rangle\langle b|\bigr)
+  \;=\; L^{-3/2}\,\omega^{-q \cdot b + (b + p) \cdot a}.
+\]
+In particular, \emph{all} $L^2$ Heisenberg--Weyl coefficients of $M_{a,b}$ have identical modulus $L^{-3/2}$.
+\end{lemma}
+
+\begin{proof}
+Since $(X^p Z^q)^\dagger = Z^{-q} X^{-p}$ and $X^p |b\rangle = |b + p\rangle$,
+\[
+  \widehat{M_{a,b}}(p, q)
+  \;=\; \frac{1}{L}\langle b | Z^{-q} X^{-p} F_K^{\otimes m} | a \rangle
+  \;=\; \frac{1}{L}\,\omega^{-q \cdot b} \langle b + p | F_K^{\otimes m} | a \rangle
+  \;=\; L^{-3/2}\,\omega^{-q \cdot b + (b + p) \cdot a}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Universal Parseval-Limit Qudit Unitaries and Joint $(K,d)$-Tightness]\label{thm:walk}
+For \emph{every} integer $K \ge 2$ and \emph{every} degree $d \ge 2$, the Complex-Hadamard Walk $\mathbf{U}_{K,d}$ in~\eqref{eq:walk-def} satisfies:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+  \item \emph{(Exact unitarity and degree)} $\mathbf{U}_{K,d}^\dagger \mathbf{U}_{K,d} = I$ (so $\|\mathbf{U}_{K,d}\|_\op = 1$), and $\deg(\mathbf{U}_{K,d}) \le m + k = d$.
+  \item \emph{(Exact Parseval-limit flatness)} The Heisenberg--Weyl expansion of $\mathbf{U}_{K,d}$ has \emph{exact} support cardinality
+  \[
+    N_K(d) \;:=\; L^{k+2} \;=\; K^{m(k+2)} \;\ge\; K^{\frac{d^2}{4} + d}
+  \]
+  (with $m(k+2) \ge \frac{d^2+4d+3}{4}$ for $d \ge 3$ and $m(k+2)=3$ at $d=2$), and \emph{every} nonzero coefficient has identical modulus $N_K(d)^{-1/2}$. Moreover, its exact quantum influence is $\Inf(\mathbf{U}_{K,d}) = d - \frac{m}{K^2}$.
+  \item \emph{(Universal lower bounds and joint $(K,d)$-tightness)} For every $K \ge 2$, $d \ge 2$, and every trace-orthonormal basis $\mathcal{B}$ of $M_K(\C)$ containing $I_K$,
+  \begin{equation}\label{eq:walk-lb}
+    \BH_{M_K,\HW}^{\le d} \;\ge\; K^{\frac{m(k+2)}{2d}} \;\ge\; K^{\frac{d}{8} + \frac{1}{2}},
+    \qquad
+    \BH_{M_K,\mathcal{B}}^{\le d} \;\ge\; (K^2-1)^{-1/2}\,K^{\frac{d}{8} + \frac{1}{2}}.
+  \end{equation}
+  For Hermitian observables, when $K \ge 3$ the operator $\ReH(\mathbf{U}_{K,d}) := \frac{1}{2}(\mathbf{U}_{K,d} + \mathbf{U}_{K,d}^\dagger)$ has degree $\le d$ and $100\%$ disjoint HW supports between $\mathbf{U}_{K,d}$ and $\mathbf{U}_{K,d}^\dagger$, yielding
+  \begin{equation}\label{eq:walk-herm-lb}
+    \BH_{M_K,\HW}^{\le d,\mathrm{Herm}} \;\ge\; 2^{-\frac{d-1}{2d}} K^{\frac{m(k+2)}{2d}} \;>\; \frac{1}{\sqrt{2}}\,K^{\frac{d}{8}+\frac{1}{2}} \qquad (K \ge 3, \; d \ge 2),
+  \end{equation}
+  while at $K = 2$ ($d \ge 3$), the $1$-ancilla Hermitian involution $S_{2,d-1}$ of~\eqref{eq:involution-def} gives $\BH_{M_2,\mathrm{Pauli}}^{\le d,\mathrm{Herm}} \ge N_2(d-1)^{\frac{1}{2d}} \ge 2^{\frac{d^2+2d-3}{8d}}$.
+  Combined with Corollary~\ref{cor:composite-optimal}, for every trace-orthonormal basis $\mathcal{B}$ of $M_K(\C)$ containing $I_K$,
+  \[
+    \log \BH_{M_K,\mathcal{B}}^{\le d} \;=\; \Theta(d \log K) \qquad (K \ge 2,\; d \ge 2),
+  \]
+  and identically $\log \BH_{M_K,\mathcal{B}}^{\le d,\mathrm{Herm}} = \Theta(d\log K)$ for all $K \ge 2$ and $d \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Each $D^{(t)}$ is block-diagonal in the computational basis of Register $A$ with unitary blocks $Z_{t,x}$, so $D^{(t)}$ and $H_A$ are unitary, hence $\mathbf{U}_{K,d}$ is unitary. Expanding the matrix product across Register $A$ gives
+\begin{equation}\label{eq:walk-expand}
+  \mathbf{U}_{K,d}
+  \;=\; \sum_{x_1, \dots, x_k \in \Z_K^m} \Bigl(\prod_{t=1}^{k-1} \langle x_t | F_K^{\otimes m} | x_{t+1} \rangle\Bigr)\,
+        \bigl(F_K^{\otimes m} |x_1\rangle\langle x_k|\bigr)_A \otimes \bigotimes_{t=1}^{k} Z_{t, x_t}.
+\end{equation}
+Every term acts nontrivially on at most $m$ qudits of Register $A$ and exactly $k$ qudits of Register $B$ (one per layer $t$), so $\deg(\mathbf{U}_{K,d}) \le m + k = d$.
+
+\textbf{(b)} Substituting Lemma~\ref{lem:flattening} for $M_{x_1, x_k} = F_K^{\otimes m}|x_1\rangle\langle x_k|$ into~\eqref{eq:walk-expand} yields
+\[
+  \mathbf{U}_{K,d}
+  \;=\; \sum_{x_1,\dots,x_k \in \Z_K^m} \sum_{p, q \in \Z_K^m}
+        c(x_1,\dots,x_k; p, q)\; (W_{p,q})_A \otimes \bigotimes_{t=1}^k Z_{t, x_t},
+\]
+where $|c(x_1,\dots,x_k;p,q)| = (L^{-1/2})^{k-1}\cdot L^{-3/2} = L^{-(k+2)/2} = N_K(d)^{-1/2}$. Are all $L^{k+2}$ Heisenberg--Weyl basis operators distinct? Yes: the $B$-register factor uniquely determines the tuple $(x_1, \dots, x_k)$ because layer $t$ carries $Z$ at the single site $(t, x_t)$ and $I_K$ elsewhere, and the $A$-register factor $(W_{p,q})_A$ uniquely determines $(p, q)$. Thus $N_K(d) = L^{k+2} = K^{m(k+2)}$, and Parseval's identity holds with equality: $N_K(d)\cdot N_K(d)^{-1} = 1$. For the exponent, $4m(k+2) = 12 = 2^2+4\cdot 2$ at $d=2$; for even $d = 2r \ge 4$, $m=r+1, k=r-1$ gives $4m(k+2) = 4(r+1)^2 = d^2+4d+4$; for odd $d = 2r+1 \ge 3$, $m=r+1, k=r$ gives $4m(k+2) = 4(r+1)(r+2) = d^2+4d+3$. Finally, in the uniform HW spectrum of $\mathbf{U}_{K,d}$, every term has weight $k$ on Register $B$, while each of the $m$ qudits of Register $A$ has index $(p_j, q_j)$ uniformly distributed over $\Z_K^2$ (non-identity with probability $1 - K^{-2}$), giving $\Inf(\mathbf{U}_{K,d}) = k + m(1 - K^{-2}) = d - m/K^2$.
+
+\textbf{(c)} For $p = \frac{2d}{d+1}$,
+\[
+  \|\widehat{\mathbf{U}_{K,d}}\|_{p}
+  \;=\; \Bigl(N_K(d)\cdot N_K(d)^{-p/2}\Bigr)^{1/p}
+  \;=\; N_K(d)^{\frac{1}{p}-\frac{1}{2}}
+  \;=\; N_K(d)^{\frac{1}{2d}}
+  \;=\; K^{\frac{m(k+2)}{2d}} \;\ge\; K^{\frac{d}{8}+\frac{1}{2}},
+\]
+proving the first bound in~\eqref{eq:walk-lb}; the second follows immediately from Theorem~\ref{thm:basis-equiv}.
+
+For Hermitian observables with $K \ge 3$, note that every HW basis element in $\mathbf{U}_{K,d}$ carries $Z^{+1}$ on auxiliary site $(1, x_1)$ ($k \ge 1$), whereas taking adjoints replaces $Z^{+1}$ by $(Z^{+1})^\dagger = Z^{K-1}$. Because $1 \not\equiv K - 1 \pmod K$ for every $K \ge 3$, the HW supports of $\mathbf{U}_{K,d}$ and $\mathbf{U}_{K,d}^\dagger$ are \emph{100\% disjoint}. Hence $\ReH(\mathbf{U}_{K,d}) = \frac{1}{2}(\mathbf{U}_{K,d} + \mathbf{U}_{K,d}^\dagger)$ is Hermitian of degree $\le d$, satisfies $\|\ReH(\mathbf{U}_{K,d})\|_\op \le 1$, and has $2 N_K(d)$ distinct HW coefficients each of modulus $\frac{1}{2}N_K(d)^{-1/2}$, yielding
+\begin{align*}
+  \|\widehat{\ReH(\mathbf{U}_{K,d})}\|_{p}
+  &\;=\; \Bigl(2 N_K(d)\cdot \bigl(\tfrac{1}{2}N_K(d)^{-1/2}\bigr)^p\Bigr)^{1/p}\\
+  &\;=\; 2^{\frac{1}{p} - 1} N_K(d)^{\frac{1}{2d}}
+  \;=\; 2^{-\frac{d-1}{2d}} K^{\frac{m(k+2)}{2d}}
+  \;>\; \frac{1}{\sqrt{2}}\,K^{\frac{d}{8}+\frac{1}{2}}.
+\end{align*}
+For $K = 2$ and $d \ge 3$, the Hermitian unitary involution $S_{2,d-1} = X_0\otimes\ReH(\mathbf{U}_{2,d-1}) - Y_0\otimes\ImH(\mathbf{U}_{2,d-1})$ of~\eqref{eq:involution-def} has degree $\le d$ and $\|S_{2,d-1}\|_\op = 1$; because the Pauli basis is Hermitian, $\widehat{\ReH(\mathbf{U})}(\alpha) = \operatorname{Re}\hat{\mathbf{U}}(\alpha)$ and $\widehat{\ImH(\mathbf{U})}(\alpha) = \operatorname{Im}\hat{\mathbf{U}}(\alpha)$, and since $|x|^p + |y|^p \ge (x^2+y^2)^{p/2}$ for all $p \in [1, 2]$, we get $\|\widehat{S_{2,d-1}}\|_p^p \ge \|\widehat{\mathbf{U}_{2,d-1}}\|_p^p = N_2(d-1)^{1-p/2}$, whence $\|\widehat{S_{2,d-1}}\|_p \ge N_2(d-1)^{\frac{1}{2d}} \ge 2^{\frac{(d-1)^2+4(d-1)}{8d}} = 2^{\frac{d^2+2d-3}{8d}}$.
+Combining~\eqref{eq:walk-lb}--\eqref{eq:walk-herm-lb} with Corollary~\ref{cor:composite-optimal} (recall $\log \BH_{\le d}^{\{\pm 1\}} = O(\sqrt{d\log d}) = o(d)$) establishes $\log \BH_{M_K,\mathcal{B}}^{\le d} = \Theta(d\log K)$ (and identically for Hermitian observables at $d \ge 3$) uniformly across all $K \ge 2$.
+\end{proof}
+
+\subsection{Hermitian Unitary Involution Dilation and Refutation of the Qudit QFEI Conjecture}
+
+The quantum Fourier-Entropy--Influence (QFEI) conjecture~\cite{BGJ24,FK96} asks whether there exists a universal constant $C(K)$ (for fixed local dimension $K$) such that every unitary operator $U \in M_K(\C)^{\otimes n}$ (or every Hermitian unitary involution $S^\dagger = S, S^2 = I$, i.e., a $\pm 1$-valued quantum Boolean function~\cite{MO10}) satisfies $H(\hat{U}) \le C(K)\,\Inf(U)$, where $H(\hat{U}) := -\sum_\alpha |\hat{U}(\alpha)|^2 \log_2 |\hat{U}(\alpha)|^2$ is the Fourier Shannon entropy.
+
+For any $K \ge 2$ and $d \ge 2$, append one ancilla qudit and define the block involution
+\begin{equation}\label{eq:involution-def}
+  S_{K,d} \;:=\; \sum_{r=0}^{\lfloor K/2 \rfloor - 1} \Bigl(E_{2r, 2r+1} \otimes \mathbf{U}_{K,d} + E_{2r+1, 2r} \otimes \mathbf{U}_{K,d}^\dagger\Bigr)
+  + \mathbf{1}_{K\text{ odd}}\,E_{K-1, K-1} \otimes I.
+\end{equation}
+Because the $2\times 2$ blocks $\{2r, 2r+1\}$ are pairwise disjoint (and disjoint from $\{K-1\}$ when $K$ is odd), $S_{K,d}^\dagger = S_{K,d}$, $S_{K,d}^2 = I$, and $\deg(S_{K,d}) \le d+1$. Moreover, in the Gell--Mann basis on the ancilla, $E_{2r,2r+1}\otimes \mathbf{U} + E_{2r+1,2r}\otimes \mathbf{U}^\dagger = \sqrt{\frac{2}{K}}\bigl(A_{2r,2r+1}\otimes\ReH(\mathbf{U}) - B_{2r,2r+1}\otimes\ImH(\mathbf{U})\bigr)$.
+
+\begin{corollary}[Refutation of the Qudit QFEI Conjecture for All $K \ge 2$]\label{cor:fei}
+For every local dimension $K \ge 2$ and every $d \ge 2$,
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item The unitary $\mathbf{U}_{K,d}$ satisfies
+  \[
+    \frac{H_{\HW}(\widehat{\mathbf{U}_{K,d}})}{\Inf(\mathbf{U}_{K,d})}
+    \;=\; \frac{m(k+2)\log_2 K}{d - m/K^2}
+    \;>\; \Bigl(\frac{d}{4} + 1\Bigr)\log_2 K \;\xrightarrow{\;d \to \infty\;}\; \infty.
+  \]
+  \item The Hermitian unitary involution $S_{K,d}$ ($S_{K,d}^\dagger = S_{K,d}$, $S_{K,d}^2 = I$) satisfies
+  \[
+    \frac{H_{\HW}(\widehat{S_{K,d}})}{\Inf(S_{K,d})}
+    \;\ge\; \frac{2\lfloor K/2 \rfloor}{K}\cdot \frac{m(k+2)}{d+1}\log_2 K
+    \;\ge\; \frac{2}{3}\cdot\frac{d^2 + 4d}{4(d+1)}\log_2 K
+    \;\xrightarrow{\;d \to \infty\;}\; \infty.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(a) is immediate from Theorem~\ref{thm:walk}(b), since $H_{\HW}(\widehat{\mathbf{U}_{K,d}}) = \log_2 N_K(d) = m(k+2)\log_2 K$ and $\Inf(\mathbf{U}_{K,d}) = d - m/K^2 < d$.
+
+For part~(b), note $\Inf(S_{K,d}) \le \deg(S_{K,d}) \le d+1$. When $K \ge 3$, put $P := \sum_{r=0}^{\lfloor K/2 \rfloor - 1} E_{2r, 2r+1}$ (with $\frac{1}{K}\Tr(P^\dagger P) = \frac{\lfloor K/2 \rfloor}{K}$). By $Z^1/Z^{K-1}$ support disjointness, the HW spectral distribution of $S_{K,d}$ splits into three mutually disjoint components: two product distributions of weight $\frac{\lfloor K/2\rfloor}{K}$ each carrying $\mathrm{Unif}(N_K(d))$ on the main register (from $P\otimes\mathbf{U}_{K,d}$ and $P^\dagger\otimes\mathbf{U}_{K,d}^\dagger$), plus a component of weight $\mathbf{1}_{K\text{ odd}}/K$ on $I$. By the chain rule for Shannon entropy, $H_{\HW}(\widehat{S_{K,d}}) \ge \frac{2\lfloor K/2\rfloor}{K}\log_2 N_K(d)$.
+When $K = 2$, $S_{2,d} = X_0 \otimes \ReH(\mathbf{U}_{2,d}) - Y_0 \otimes \ImH(\mathbf{U}_{2,d})$ splits each Pauli weight $|\hat{\mathbf{U}}_{2,d}(\alpha)|^2 = N_2(d)^{-1}$ into two disjoint terms $a_\alpha + b_\alpha = N_2(d)^{-1}$ (carried by $X_0$ and $Y_0$). Since $-a\log_2 a - b\log_2 b \ge -(a+b)\log_2(a+b)$ for all $a, b \ge 0$, we obtain $H_{\mathrm{Pauli}}(\widehat{S_{2,d}}) \ge \log_2 N_2(d)$, matching the formula with $\frac{2\lfloor 2/2\rfloor}{2} = 1$. Since $\frac{2\lfloor K/2\rfloor}{K} \ge \frac{2}{3}$ for all $K \ge 2$, the result follows.
+\end{proof}
+
+%======================================================================
+\section{Exact \texorpdfstring{$n = d$}{n = d} Saturation and Rational \texorpdfstring{$n = 3$}{n = 3} Noncommutative Separation}\label{sec:low-degree}
+%======================================================================
+
+Finally, we contrast the extremal behavior at $n = d$ (which is completely rigid) with the onset of genuine noncommutative growth already at $n = 3, d = 2$. Let $\BH_{M_K,\mathcal{B}}^{=d}(n)$ denote the best constant for \emph{homogeneous} degree-$d$ operators on $n$ qudits.
+
+\begin{theorem}[$n=d$ Saturation, $2$-Qubit Duality, and $n=3$ Separation]\label{thm:low-degree}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+  \item \emph{(Universal $n = d$ bound and qubit saturation.)} For all $K \ge 2$, $d \ge 1$, and any trace-orthonormal basis $\mathcal{B}$ of $M_K(\C)$ containing $I_K$,
+  \[
+    \BH_{M_K,\mathcal{B}}^{=d}(d) \;\le\; \sqrt{K^2 - 1}.
+  \]
+  At $K = 2$ in the Pauli basis, equality holds for \emph{every} $d \ge 1$: $\BH_{M_2,\mathrm{Pauli}}^{=d}(d) = \sqrt{3}$, attained by the Hermitian unitary involution $E^{\otimes d}$ where $E := \frac{1}{\sqrt{3}}(X + Y + Z)$.
+  \item \emph{(Exact $2$-qubit nuclear-norm duality)} For every real $3\times 3$ coupling matrix $M = (M_{ab})_{1\le a,b\le 3}$, the homogeneous degree-$2$ Hermitian $2$-qubit operator $H_M := \sum_{a,b=1}^3 M_{ab}\,\sigma_a \otimes \sigma_b$ satisfies
+  \[
+    \|H_M\|_\op \;=\; \|M\|_{S_1} \;=\; s_1(M) + s_2(M) + s_3(M),
+  \]
+  where $s_1, s_2, s_3$ are the singular values of $M$.
+  \item \emph{(Purely rational $n=3, d=2$ noncommutative separation)} Let $v := (7, 5, 1)^T$ (noting $\|v\|_2^2 = 75 = 3\cdot 5^2$), and let
+  \[
+    R \;:=\; -\frac{1}{2} I_3 + \frac{1}{50} v v^T + \frac{1}{10} [v]_\times
+    \;=\; \frac{1}{50}\begin{pmatrix} 24 & 30 & 32 \\ 40 & 0 & -30 \\ -18 & 40 & -24 \end{pmatrix} \;\in\; SO(3, \Q)
+  \]
+  be the exact order-$3$ rotation ($R^T R = I_3$, $\det R = 1$, $R^3 = I_3$) by $2\pi/3$ around $v$. Setting $O_1 = I_3$, $O_2 = R$, $O_3 = R^2$, the purely rational homogeneous degree-$2$ $3$-qubit Hermitian observable
+  \[
+    H_3^{\mathrm{rot}} \;:=\; \sum_{1 \le i < j \le 3} \sum_{a,b=1}^3 (O_i^T O_j)_{ab}\,\sigma_a^{(i)}\sigma_b^{(j)}
+  \]
+  has exact spectrum $\{-3^{(4)}, +3^{(4)}\}$ (so $\|H_3^{\mathrm{rot}}\|_\op = 3$) and satisfies
+  \[
+    \BH_{M_2,\mathrm{Pauli}}^{=2,\mathrm{Herm}}(3) \;\ge\; \frac{\|\widehat{H_3^{\mathrm{rot}}}\|_{4/3}}{\|H_3^{\mathrm{rot}}\|_\op}
+    \;=\; \frac{1}{3}\Bigl(3\sum_{a,b=1}^3 |R_{ab}|^{4/3}\Bigr)^{3/4}
+    \;=\; 2.171953\ldots \;>\; \frac{21}{10} \;>\; \sqrt{3}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} A homogeneous degree-$d$ operator $A$ on $n=d$ qudits is supported on a single support block $S = [d]$ of cardinality $(K^2-1)^d$. By H\"older's inequality ($\frac{1}{p}-\frac{1}{2} = \frac{1}{2d}$) and Parseval's identity,
+\[
+  \|\hat{A}_{\mathcal{B}}\|_p \;\le\; \bigl((K^2-1)^d\bigr)^{\frac{1}{2d}}\|\hat{A}_{\mathcal{B}}\|_2
+  \;=\; \sqrt{K^2-1}\,\|A\|_{L^2} \;\le\; \sqrt{K^2-1}\,\|A\|_\op.
+\]
+At $K=2$, $E = \frac{X+Y+Z}{\sqrt{3}}$ satisfies $E^\dagger = E$ and $E^2 = I_2$, so $\|E^{\otimes d}\|_\op = 1$, while $\widehat{E^{\otimes d}}$ has $3^d$ nonzero entries equal to $3^{-d/2}$, giving $\|\widehat{E^{\otimes d}}\|_p = (3^d)^{\frac{1}{2d}} = \sqrt{3}$.
+
+\textbf{(b)} By the double cover $SU(2) \to SO(3)$, any signed singular value decomposition $M = U \diag(s_1, s_2, s_3) V^T$ with $U, V \in SO(3)$ (so $s_1 \ge s_2 \ge |s_3| \ge 0$) corresponds to a local unitary equivalence $H_M \simeq s_1 X\otimes X + s_2 Y\otimes Y + s_3 Z\otimes Z$. This diagonalized operator is simultaneously diagonal in the Bell basis $\{|\Phi^+\rangle, |\Phi^-\rangle, |\Psi^+\rangle, |\Psi^-\rangle\}$ with exact eigenvalues $\{s_1 - s_2 + s_3,\, -s_1 + s_2 + s_3,\, s_1 + s_2 - s_3,\, -s_1 - s_2 - s_3\}$. Taking the maximum modulus over all four sign combinations gives $\max|\lambda| = |s_1| + |s_2| + |s_3| = \|M\|_{S_1}$ identically.
+
+\textbf{(c)} By Rodrigues' formula for rotation by $2\pi/3$ around unit vector $u = \frac{v}{5\sqrt{3}}$, $R = -\frac{1}{2}I_3 + \frac{3}{2}uu^T + \frac{\sqrt{3}}{2}[u]_\times = -\frac{1}{2}I_3 + \frac{1}{50}vv^T + \frac{1}{10}[v]_\times \in SO(3,\Q)$, satisfying $R^T R = I_3$, $\det R = 1$, and $R^3 = I_3$. Because $SU(2)$ surjects onto $SO(3)$, $H_3^{\mathrm{rot}}$ is locally unitarily equivalent to the isotropic Heisenberg XXX spin-triangle $H_{\mathrm{XXX},3} = \sum_{1 \le i < j \le 3}(X_i X_j + Y_i Y_j + Z_i Z_j) = 2\mathbf{S}^2 - \frac{9}{2}I$, whose spin-$3/2$ quartet ($S=\frac{3}{2}$) has eigenvalue $+3$ (multiplicity $4$) and whose two spin-$1/2$ doublets ($S=\frac{1}{2}$) have eigenvalue $-3$ (multiplicity $4$). Thus $\|H_3^{\mathrm{rot}}\|_\op = 3$. Because $R^3 = I_3$, the three pairwise coupling blocks are $O_1^T O_2 = R$, $O_1^T O_3 = R^2 = R^T$, and $O_2^T O_3 = R$, all sharing the exact entry multiset of $R$. Lower-bounding each $|50 R_{ab}|^{4/3}$ by its exact integer floor $m_{ab} = \lfloor |50 R_{ab}|^{4/3}\rfloor$ gives $S_{\mathrm{low}} = 69+93+101+136+0+93+47+136+69 = 744$ with $(3 S_{\mathrm{low}})^3 = 11{,}128{,}464{,}384 > 63^4 \cdot 5^4 = 9{,}845{,}600{,}625$, proving strictly in integer arithmetic that $\|\widehat{H_3^{\mathrm{rot}}}\|_{4/3}/3 > \frac{21}{10} > \sqrt{3}$.
+\end{proof}
+
+%======================================================================
+\section{Formal Verification in Lean~4.36.0 and Zero-Float SymPy}\label{sec:verification}
+%======================================================================
+
+Every universal combinatorial, algebraic, spectral, and number-theoretic pillar of Theorems~\ref{thm:basis-equiv}--\ref{thm:low-degree} has been independently verified in two machine-checkable suites available in the MIT-licensed companion repository~\cite{CodeRepo}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Standalone Lean~4.36.0 (\nolinkurl{lean/QuditBH.lean}, \nolinkurl{lean/AuditAxioms.lean}).} Built with \texttt{Init} only (zero Mathlib or external dependencies) and \texttt{-DwarningAsError=true}, containing \textbf{34 formalized theorems} with \textbf{zero \texttt{sorryAx}} and \textbf{zero \texttt{native\_decide}/\texttt{Lean.ofReduceBool}}:
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Theorem~\ref{thm:basis-equiv}:} exponent cancellation and monotonicity ({\small\nolinkurl{basis_equiv_exponent_cancel}}, {\small\nolinkurl{traceless_dim_pow_mono}}).
+    \item \emph{Theorem~\ref{thm:gell-mann} \& Proposition~\ref{prop:samuelson}:} universal odd and even cyclic $1$-factorization matching disjointness for all $K \ge 2$ ({\small\nolinkurl{odd_matching_disjoint}}, {\small\nolinkurl{even_matching_disjoint_inf}}, {\small\nolinkurl{even_matching_disjoint_mixed}}, and {\small\nolinkurl{even_matching_disjoint_fin}}), universal Cartan monotonicity ({\small\nolinkurl{cartan_strict_decrease}}), universal Cauchy--Schwarz and Samuelson inequalities over $\Z$ ({\small\nolinkurl{int_cauchy_schwarz}}, {\small\nolinkurl{samuelson_zero_sum}}), and universal dominance over~\cite{SVZ24} ({\small\nolinkurl{samuelson_strictly_beats_svz24}}).
+    \item \emph{Theorem~\ref{thm:hw-coloring}:} universal constructive symplectic subgroup equivalence in $\Z_K^2$ ({\small\nolinkurl{symplectic_subgroup_iff}}), prime MUB degree dominance, and kernel-checked $\mathbb{P}^1(\Z_K)$ coverings for $K \in \{4,6,8,9,10,12\}$ ({\small\nolinkurl{p1_cover_K4}}--{\small\nolinkurl{p1_cover_K12}}).
+    \item \emph{Theorem~\ref{thm:walk}:} universal walk degree partition, quadratic-plus-linear exponent bounds for all $d \ge 2$ ({\small\nolinkurl{walk_exponent_lower_bound}}, {\small\nolinkurl{walk_exponent_strict_d3}}), and universal $Z^1/Z^{K-1}$ disjointness for all $K \ge 3$ ({\small\nolinkurl{walk_dagger_disjoint}}).
+    \item \emph{Theorem~\ref{thm:low-degree}:} universal $2$-qubit Bell nuclear-norm identity over $\Z$ ({\small\nolinkurl{bell_nuclear_norm_exact}}), plus kernel-checked orthogonality, $\det = 1$, order $3$, and integer separation $> \frac{21}{10} > \sqrt{3}$ for $R \in SO(3,\Q)$ ({\small\nolinkurl{rot50_orthogonal}}, {\small\nolinkurl{rot50_det}}, {\small\nolinkurl{rot50_order_three}}, {\small\nolinkurl{rational_n3_separation_certificate}}).
+  \end{itemize}
+  Running {\small\nolinkurl{AuditAxioms.lean}} confirms that 11 theorems are completely axiom-free, 19 depend only on \texttt{propext} and \texttt{Quot.sound}, and 4 ({\small\nolinkurl{gmOffDiagColors_bounds}}, {\small\nolinkurl{int_cauchy_schwarz}}, {\small\nolinkurl{samuelson_zero_sum}}, and {\small\nolinkurl{walk_degree_exact}}) also invoke \texttt{Classical.choice}.
+  \item \textbf{AST-Audited Zero-Float SymPy Suite (\nolinkurl{scripts/verify_zero_float.py}, \nolinkurl{tests/test_qudit_bh.py}).} Enforces by AST inspection \textbf{zero floating-point literals} and \textbf{zero \texttt{/} (\texttt{ast.Div}) operators}, and passes all 6 pytest suites symbolically over exact radical and cyclotomic rings $\Q(\sqrt{\cdot})$ and $\Z[\omega]/(\Phi_K(\omega))$: unitary $\GM(K) \leftrightarrow \HW(K)$ change-of-basis and Householder witnesses ($K=2,3,4$); Gell--Mann PSD states, trace-orthogonality, and Cartan radius ($K=2,\dots,6$); exact $K=3$ MUB eigenprojectors and $\mathbb{P}^1(\Z_K)$ coverings ($K \in \{4,6,8,9,10,12,15,18,24,30\}$); exact cyclotomic rank-$1$ flattening ($K=2,\dots,6$), dense $8\times 8$ $\mathbf{U}_{2,2}$ and $16\times 16$ $S_{2,2}$ verification, and involution dilation identities ($K=2,\dots,5$); and exact Bell diagonalization and $8\times 8$ spectrum $\{-3^{(4)}, +3^{(4)}\}$ of $H_3^{\mathrm{rot}}$.
+\end{enumerate}
+
+%======================================================================
+\section{Open Problems}\label{sec:open}
+%======================================================================
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Closing the $K^{d/8}$ vs.\ $K^d$ exponential gap.} Theorem~\ref{thm:gell-mann} and Theorem~\ref{thm:walk} bracket $\log \BH_{M_K,\mathcal{B}}^{\le d}$ between $(\frac{1}{8} + o(1))d\log K$ and $(1 + o(1))d\log K$. Determining the exact asymptotic constant $c_\star := \lim_{d, K \to \infty} \frac{\log \BH_{M_K,\mathcal{B}}^{\le d}}{d\log K} \in [\frac{1}{8}, 1]$---and in particular whether a \emph{sublinear-in-$K$} upper bound of base $O(K^{1/2})$ holds for the optimal exponent $p = \frac{2d}{d+1}$ via mutually unbiased bases or projective designs---remains open.
+  \item \textbf{Limiting constant $\BH_{M_2,\mathrm{Pauli}}^{=2}(n)$ as $n \to \infty$.} At $d = 2$ qubits, $\BH_{M_2,\mathrm{Pauli}}^{=2}(2) = \sqrt{3}$ whereas $\BH_{M_2,\mathrm{Pauli}}^{=2}(3) \ge 2.17195\ldots$ (Theorem~\ref{thm:low-degree}). Determining the exact limiting constant $\lim_{n\to\infty} \BH_{M_2,\mathrm{Pauli}}^{=2}(n)$ and characterizing its extremal spin Hamiltonians remains open.
+  \item \textbf{Optimal $d$-independent basis-equivalence constant for fixed $p < \frac{2d}{d+1}$ or Hermitian observables.} While Theorem~\ref{thm:basis-equiv} is exact for general bases at $p = \frac{2d}{d+1}$, what is the exact distortion between the canonical Gell--Mann and Heisenberg--Weyl bases $\GM(K) \leftrightarrow \HW(K)$?
+\end{enumerate}
+
+\section*{Acknowledgments and Disclosure}
+The author acknowledges the use of the Google Antigravity autonomous research environment for symbolic computation, Lean~4 proof engineering, and manuscript typesetting; all mathematical theorems, proofs, and formalizations were independently verified by the author via the Lean~4.36.0 kernel and the zero-float SymPy test suite. Manuscript licensed under CC-BY-4.0; companion Lean~4 and Python verification code licensed under MIT at \url{https://github.com/lluiseriksson/qudit-bohnenblust-hille-chromatic-tightness}.
+
+\begin{thebibliography}{99}
+
+\bibitem{ADEGP25}
+S.~Arunachalam, A.~Dutt, F.~Escudero Guti\'errez, and C.~Palazuelos,
+\emph{A cb-Bohnenblust--Hille inequality with constant one and its applications in learning theory},
+Mathematische Annalen \textbf{392} (2025), no.~3, 3367--3396.
+
+\bibitem{BPSS14}
+F.~Bayart, D.~Pellegrino, and J.~B.~Seoane-Sep\'ulveda,
+\emph{The Bohr radius of the $n$-dimensional polydisk is equivalent to $\sqrt{(\log n)/n}$},
+Advances in Mathematics \textbf{264} (2014), 726--746.
+
+\bibitem{BKSV23}
+L.~Becker, O.~Klein, J.~Slote, A.~Volberg, and H.~Zhang,
+\emph{Dimension-free Remez inequalities and norm designs},
+arXiv:2310.07926 (2023).
+
+\bibitem{BSVZ26}
+L.~Becker, J.~Slote, A.~Volberg, and H.~Zhang,
+\emph{Approximating the operator norm of local Hamiltonians via few quantum states},
+arXiv:2509.11979 (2025/2026).
+
+\bibitem{Ble01}
+R.~Blei,
+\emph{Analysis in Integer and Fractional Dimensions},
+Cambridge Studies in Advanced Mathematics, vol.~71, Cambridge University Press, 2001.
+
+\bibitem{BH31}
+H.~F.~Bohnenblust and E.~Hille,
+\emph{On the absolute convergence of Dirichlet series},
+Annals of Mathematics \textbf{32} (1931), no.~3, 600--622.
+
+\bibitem{BGJ24}
+K.~Bu, R.~J.~Garcia, A.~Jaffe, D.~E.~Koh, and L.~Li,
+\emph{Complexity of quantum circuits via sensitivity, magic, and coherence},
+Communications in Mathematical Physics \textbf{405} (2024), no.~7, 161.
+
+\bibitem{DFOC11}
+A.~Defant, L.~Frerick, J.~Ortega-Cerd\`a, M.~Ouna\"ies, and K.~Seip,
+\emph{The Bohnenblust--Hille inequality for homogeneous polynomials is hypercontractive},
+Annals of Mathematics \textbf{174} (2011), no.~1, 485--497.
+
+\bibitem{DMP19}
+A.~Defant, M.~Masty{\l}o, and A.~P\'erez,
+\emph{On the Fourier spectrum of functions on Boolean cubes},
+Mathematische Annalen \textbf{374} (2019), no.~1--2, 653--680.
+
+\bibitem{CodeRepo}
+L.~Eriksson,
+\emph{qudit-bohnenblust-hille-chromatic-tightness: Lean~4.36.0 formalization and zero-float SymPy verification},
+GitHub repository, \url{https://github.com/lluiseriksson/qudit-bohnenblust-hille-chromatic-tightness} (2026).
+
+\bibitem{EI22}
+A.~Eskenazis and P.~Ivanisvili,
+\emph{Learning low-degree functions from a logarithmic number of random queries},
+Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2022), pp.~203--207.
+
+\bibitem{FK96}
+E.~Friedgut and G.~Kalai,
+\emph{Every monotone graph property has a sharp threshold},
+Proceedings of the American Mathematical Society \textbf{124} (1996), no.~10, 2993--3002.
+
+\bibitem{HCP23}
+H.-Y.~Huang, S.~Chen, and J.~Preskill,
+\emph{Learning to predict arbitrary quantum processes},
+PRX Quantum \textbf{4} (2023), 040337.
+
+\bibitem{JKMN20}
+Z.~Jiang, A.~Kalev, W.~Mruczkiewicz, and H.~Neven,
+\emph{Optimal fermion-to-qubit mapping via ternary trees with applications to reduced quantum states learning},
+Quantum \textbf{4} (2020), 276.
+
+\bibitem{KSVZ24}
+O.~Klein, J.~Slote, A.~Volberg, and H.~Zhang,
+\emph{Quantum and classical low-degree learning via a dimension-free Remez inequality},
+15th Innovations in Theoretical Computer Science Conference (ITCS 2024).
+
+\bibitem{Lit30}
+J.~E.~Littlewood,
+\emph{On bounded bilinear forms in an infinite number of variables},
+The Quarterly Journal of Mathematics \textbf{os-1} (1930), no.~1, 164--174.
+
+\bibitem{MO10}
+A.~Montanaro and T.~J.~Osborne,
+\emph{Quantum Boolean functions},
+Chicago Journal of Theoretical Computer Science \textbf{2010} (2010), Article~1.
+
+\bibitem{RWZ24}
+C.~Rouz\'e, M.~Wirth, and H.~Zhang,
+\emph{Quantum Talagrand, KKL and Friedgut's theorems and the learnability of quantum Boolean functions},
+Communications in Mathematical Physics \textbf{405} (2024), 95.
+
+\bibitem{Slote26}
+J.~Slote,
+\emph{Dense Hamiltonians at the Parseval limit: the noncommutative BH constant is exponential and the quantum FEI conjecture is false},
+arXiv:2608.01424 (2026).
+
+\bibitem{SVZ23a}
+J.~Slote, A.~Volberg, and H.~Zhang,
+\emph{Noncommutative Bohnenblust--Hille inequality in the Heisenberg--Weyl and Gell--Mann bases with applications to fast learning},
+arXiv:2301.01438 (2023).
+
+\bibitem{SVZ24}
+J.~Slote, A.~Volberg, and H.~Zhang,
+\emph{Noncommutative Bohnenblust--Hille inequality for qudit systems},
+arXiv:2406.08509 (2024).
+
+\bibitem{VZ24}
+A.~Volberg and H.~Zhang,
+\emph{Noncommutative Bohnenblust--Hille inequalities},
+Mathematische Annalen \textbf{389} (2024), no.~2, 1657--1676.
+
+\bibitem{WMGX21}
+Z.~Wang, D.~Ma, G.~Gong, and E.~Xue,
+\emph{New construction of complementary sequence (or array) sets and complete complementary codes},
+IEEE Transactions on Information Theory \textbf{67} (2021), no.~7, 4902--4928.
+
+\end{thebibliography}
+
+\end{document}

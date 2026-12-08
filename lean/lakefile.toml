@@ -1,0 +1,7 @@
+name = "QuditBH"
+version = "0.1.0"
+defaultTargets = ["QuditBH"]
+
+[[lean_lib]]
+name = "QuditBH"
+moreLeanArgs = ["-DwarningAsError=true"]
